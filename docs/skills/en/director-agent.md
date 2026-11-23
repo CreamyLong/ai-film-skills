@@ -125,6 +125,7 @@ A script, diagnosis, treatment or pre-storyboard design; when explicitly request
 **Deterministic helpers**
 
 - [`scripts/novel_index.py`](../../../skills/director-agent/scripts/novel_index.py)
+- [`scripts/story_bible_check.py`](../../../skills/director-agent/scripts/story_bible_check.py)
 
 **Other packaged files**
 

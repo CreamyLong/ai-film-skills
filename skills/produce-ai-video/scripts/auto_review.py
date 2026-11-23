@@ -39,9 +39,9 @@ QUESTION = (
 )
 
 
-def compress(video: Path, out: Path) -> None:
+def compress(video: Path, out: Path, width: int = 384) -> None:
     proc = subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "scale=384:-2",
+        ["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", f"scale={width}:-2",
          "-c:v", "libx264", "-crf", "30", "-preset", "veryfast",
          "-c:a", "aac", "-b:a", "48k", "-ar", "16000", "-ac", "1", str(out)],
         capture_output=True, text=True)
@@ -64,7 +64,8 @@ def ask(video: Path, timeout: int) -> str:
                   {"type": "text", "text": QUESTION},
                   {"type": "video_url",
                    "video_url": {"url": "data:video/mp4;base64," + data}}]}],
-              "modalities": ["text"]},
+              "modalities": ["text"],
+              "temperature": float(os.environ.get("OMNI_TEMPERATURE", "0"))},
         timeout=timeout)
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
@@ -88,6 +89,8 @@ def main(argv=None) -> int:
     parser.add_argument("--video", required=True, type=Path)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--review-width", type=int, default=384,
+                        help="compressed review width; raise it for 1080p vertical cuts")
     parser.add_argument("--repair-queue", type=Path, default=None,
                         help="append block/major findings to this repair queue")
     parser.add_argument("--shot", default=None,
@@ -101,7 +104,7 @@ def main(argv=None) -> int:
     try:
         with tempfile.TemporaryDirectory(prefix="auto-review-") as raw:
             small = Path(raw) / "review.mp4"
-            compress(args.video, small)
+            compress(args.video, small, args.review_width)
             text = ask(small, args.timeout)
     except Exception as exc:
         print(json.dumps({"status": "error", "error": f"{type(exc).__name__}: {exc}"[:600]},
