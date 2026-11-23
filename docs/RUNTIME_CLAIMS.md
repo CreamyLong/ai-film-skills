@@ -26,6 +26,9 @@
 | 分段 `images` 漏挂提示词里的角色/场景会换装、换房或造人 | `h3-timeline-director.md` §8.1 | measured | EP012 同场镜头因缺角色/场景参考出现绿衣前景人、办公室代替安全屋、桌面材质变化 | 是（`timeline_reference_check.py` block） |
 | 场级连续多段（22 帧重叠）可解决空间/服装/轴线连续，但每段必须挂全所有出镜角色参考 | `h3-timeline-director.md` §0.1 | measured | EP012 A/B：缺参考版 20s 连续体 review 2 major（远景造人、反打身份不符）；每段挂全 5 参考版同内容仅 1 个资产级 major（外套 Logo）+1 minor | 是（配方前置条件） |
 | 单段内多 `[Shot N]`、含换场，是官方能力 | `h3-timeline-director.md` §0.1 | official | MiniMax-H3 MV 示例：同一段 `[Shot 1]` 录音棚 → `[Shot 2] At 00:01.900` 天台；每 shot 有 keyframe panel + retention + 锁定原音贯穿 | 是（需四条件，缺一拆镜） |
+| 负向提示词会召唤被否定对象（实测升级） | `episode_data_audit.py` / `prompt-compilation-preflight.md` | measured | EP014 写 "no signs, no posters" 后，门口照样出现红色牌子；改成纯正向描述才消失 | 是（`NEGATIVE_PHRASING` 审查 + 渲前改正向） |
+| 同一音色文件不得跨角色共用，同一角色不得多参考 | `voice_reference_check.py` | measured | 全剧扫描：21 个 wav 被跨角色共用、7 个角色用了多个参考；映射修正 91 处后复核通过 | 是（block） |
+| 组装床音不得取自对白镜 | `episode_data_audit.py` | measured | EP014 床音取 shot01 对白，"你确定他会来？"回响全片（block） | 是（`BED_FROM_DIALOGUE` block） |
 | 单段超过 362 帧会整段崩坏 | `h3-timeline-director.md` | measured | SC002 753 帧单段输出从首帧起为噪声 | 是（段长硬门） |
 | `<d>` 可能烧录字幕 | `prompt-compilation-preflight.md` | measured | 2026-11 本项目 20 集、24 个对白镜抽检 | 否，生成后复查 |
 | 负向词会召唤被否定对象 | `prompt-compilation-preflight.md` | measured | 本项目 H3 实测，信封/手机/人物被画入 | 否，提示词建议 |
