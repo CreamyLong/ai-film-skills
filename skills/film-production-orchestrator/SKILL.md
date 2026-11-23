@@ -22,7 +22,7 @@ Accept the user's goal without requiring them to select Skills. Own scope, prere
 
 | Mode | Trigger and local guidance |
 |---|---|
-| Creation orchestration / 创作总控 | A goal, idea, reference video, song or product input; read `references/creation-workflows.md` for the applicable task, then `references/orchestration-loop.md` |
+| Creation orchestration / 创作总控 | A goal, idea, reference video, song or product input; read `references/creation-workflows.md` for the applicable task, then `references/orchestration-loop.md`; for cross-shot consistency, anti-morph transitions, commonsense physics and narrative clarity architecture, read `references/studio-golden-pipeline.md` |
 | Problem triage / 问题分诊 | A defect, failed artifact or uncertainty about who should repair it; use the triage rules below and `references/routing-cases.md`; read the loop when repair execution is requested |
 | Direct stage request | Preserve the requested artifact and stage, assign its owner and continue if supported; no unnecessary full-project planning or upstream restart |
 
@@ -49,14 +49,21 @@ These are responsibilities, not claims that an implementation is installed. The 
 | Code | Owns |
 |---|---|
 | DIRECTOR | creative concept, story/season, character action, dialogue, performance, director decisions before storyboarding |
+| LOOKDEV | full-film/season color script, visual temperature progression, risk-first Hero Shot stripboard |
 | STORYBOARD | viewing order, blocking, cinematography, shot continuity |
+| ANIMATIC | 2D audible storyreel / Leica reel pacing audit and pre-generation timing verification |
 | CHARACTER_ASSET | character identity, appearance, wardrobe and state references |
 | SCENE_ASSET | location layout, entrances, landmarks, light sources and materials |
 | PROP_ASSET | prop form, structure, material, handling and state |
 | SOUND_ASSET | character voice casting, voice source, reference samples and rights; reusable ambience beds, signature effects and music themes |
-| GENRE_VISUAL | genre-specific visual language applied to existing story, assets and shots |
+| SOUND_SCORING | spotting sheet, soundscape energy arc, strategic silence, subjective sound design, vocal-safe scoring and motif evolution |
+| GENRE_VISUAL | genre-specific visual language (including contemporary realism/comedy) applied to existing story, assets and shots |
+| ANIMATION_MANJU | 2D/3D stylized animation timing (on-twos, smear, impact frames) and dynamic manju parallax/panel craft |
+| COMMERCIAL_MV | TVC commercial conversion arcs, product truth/packshots, musical-form MV direction, documentary A/B-roll ethics |
 | PRODUCTION_CONTROL | task-specific brief and acceptance, source/asset inventory, continuity, versions, budget/rights/change records |
-| VIDEO_PRODUCTION | actual generation, selection, editing, dubbing and mix using approved sound assets, playback review and repair |
+| VIDEO_PRODUCTION | actual generation, multi-model execution, playback review and repair |
+| EDITOR | take selection by performance truth, montage pacing, psychological J/L-cut, match cuts, picture lock and EDL/OTIO/FCPXML NLE turnover |
+| COLOR_VFX | cross-shot color matching, screen/text plate compositing, targeted shot rescue vs rerender triage, title/subtitle aesthetics |
 | MARKET_RESEARCH | market questions answered from verifiable official sources |
 | KNOWLEDGE_REVIEW | review and versioned writing of approved knowledge |
 | WEB_INTERFACE | website or application interface design and implementation |

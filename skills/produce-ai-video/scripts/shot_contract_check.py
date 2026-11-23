@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Static shot-contract preflight for H3-style prompt sets.
+"""Static shot-contract preflight for AI video prompt sets.
 
-Catches the structural failures that cost whole re-renders before the GPU is
-used: reference/picture mismatches, alternating speakers in one shot,
-dialogue plus prop action in one shot, information-bearing text props in
-close-up, unanchored foreground people, and a missing environment anchor.
+Catches structural failures that cost whole re-renders before GPU is spent:
+reference/picture mismatches, alternating speakers in one shot, dialogue plus
+prop action, text props in close-up, unanchored foreground people, missing
+environment anchors, object-facing physical commonsense paradoxes (e.g. looking
+at a phone while describing screen content from a front-facing angle), single-call
+multi-shot morph risks, cross-shot dialogue repetition, and scene/voice ref drift.
 
 This is a planning check, not visual approval and not a model call.
 
@@ -20,6 +22,7 @@ import sys
 
 PICTURE = re.compile(r"<Picture (\d+)>")
 SPEAKER = re.compile(r"<Subject (\d+)>[^\n<]*?says,\s*<d>")
+DIALOGUE_LINE = re.compile(r"<d>(?:\[[^\]]+\]\s*)?([^<]+)</d>")
 SUBJECT_DEF = re.compile(r"<Subject (\d+)> \(S\d\)(?:,| is)?\s*([^:\n.]+)")
 ISOLATES = re.compile(r"<Picture (\d+)>[^\n]*?\bisolates\b", re.I)
 SHOULDER = re.compile(r"\bover ([A-Z][A-Za-z]*(?: [A-Z][A-Za-z]+)?)'s shoulder\b")
@@ -39,9 +42,49 @@ SPACE = re.compile(
     r"apartment|warehouse|corridor|hallway|kitchen|bedroom)\b", re.I)
 CLOSEUP = re.compile(r"\b(?:close-up|medium close-up|insert|detail shot)\b", re.I)
 
+SHOT_HEADER = re.compile(r"\[Shot\s+\d+\]", re.I)
+VIEWING_DEVICE_EN = re.compile(
+    r"\b(?:looks? (?:down )?at|stares? at|checks?|reads?|reading|glances? at|scrolling)\b[^.\n]{0,60}"
+    r"\b(?:phone|smartphone|screen|laptop|tablet|book|letter|photo|document)\b", re.I)
+VIEWING_DEVICE_ZH = re.compile(
+    r"(?:看|盯着|低头看|翻看|刷|查看)[^。；\n]{0,12}(?:手机|屏幕|电脑|平板|书|信纸|照片|文件|合同)")
+VISIBLE_CONTENT_EN = re.compile(
+    r"\b(?:screen (?:shows?|displays?|reads?|flashes?)|message (?:reads?|says?|on (?:the )?screen)|"
+    r"interface (?:shows?|visible)|text on (?:the )?(?:screen|phone|page)|"
+    r"chat (?:messages?|history) visible|notification (?:reads?|shows?))\b", re.I)
+VISIBLE_CONTENT_ZH = re.compile(
+    r"(?:屏幕上?显示|界面上?显示|手机上?显示|屏幕亮着写着|纸上写着|页面显示|消息内容|聊天记录清晰可见)")
+OTS_OR_POV = re.compile(
+    r"(?:\b(?:over[- ]the[- ]shoulder|over [A-Za-z]+'s shoulder|OTS|POV|point[- ]of[- ]view|"
+    r"from behind|behind (?:his|her|their) shoulder|insert shot)\b|"
+    r"过肩|肩后|主视角|第一视角|从身后|插片)", re.I)
+BACK_FACING_SAFE = re.compile(
+    r"(?:\b(?:back of the (?:phone|device|screen|book|photo)|rear (?:of the )?(?:phone|case|cover)|"
+    r"screen faces (?:him|her|them|the character|away from (?:the )?camera)|"
+    r"screen (?:is )?not visible to (?:the )?camera)\b|"
+    r"背面朝向镜头|外壳朝向镜头|屏幕朝向(?:人物|他|她|自己)|镜头看不见屏幕)", re.I)
+
 
 def picture_refs(shot: dict) -> list[dict]:
     return sorted(shot.get("refs", []), key=lambda r: int(r.get("tag", 0)))
+
+
+def _normalize_dialogue(text: str) -> str:
+    return re.sub(r"[\s，。！？、,.!?;；:\"'“”‘’\-—…]+", "", text).lower()
+
+
+def _text_similarity(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    if len(a) < 4 or len(b) < 4:
+        return 0.0
+    bigrams_a = {a[i : i + 2] for i in range(len(a) - 1)}
+    bigrams_b = {b[i : i + 2] for i in range(len(b) - 1)}
+    if not bigrams_a or not bigrams_b:
+        return 0.0
+    return len(bigrams_a & bigrams_b) / max(len(bigrams_a), len(bigrams_b))
 
 
 def audit_shot(shot: dict) -> list[dict]:
@@ -103,6 +146,19 @@ def audit_shot(shot: dict) -> list[dict]:
             "Keep the prop closed, face-down, out of frame or out of focus; use a clean still insert "
             "for readable information.")
 
+    viewing_device = bool(VIEWING_DEVICE_EN.search(body) or VIEWING_DEVICE_ZH.search(body))
+    visible_content = bool(VISIBLE_CONTENT_EN.search(body) or VISIBLE_CONTENT_ZH.search(body))
+    if viewing_device and visible_content and not OTS_OR_POV.search(body) and not BACK_FACING_SAFE.search(body):
+        add("block", "OBJECT_FACING_PARADOX",
+            "character views a phone/screen/book/document while prompt also describes visible screen/page content without OTS/POV framing",
+            "Either declare the matte back of the phone/object faces the camera while the screen faces the actor (and hide content), or split into an OTS/POV shot plus a clean still insert plate.")
+
+    shot_headers = SHOT_HEADER.findall(body)
+    if len(shot_headers) > 1 and not shot.get("multi_shot_recipe") and not shot.get("video_refs"):
+        add("block", "MULTI_SHOT_MORPH_RISK",
+            f"single generation prompt packs {len(shot_headers)} [Shot N] cuts without multi_shot_recipe/video_refs; risks severe morphing at shot transition",
+            "Split each camera angle or scene cut into an independent single-shot generation unit and cut in post.")
+
     if SPACE.search(body) and not any(
             "scene" in str(r.get("file", "")).lower() or str(r.get("role", "")).lower() == "environment"
             for r in refs) and not shot.get("video_refs"):
@@ -118,6 +174,76 @@ def audit_shot(shot: dict) -> list[dict]:
             add("block", "UNANCHORED_FOREGROUND_PERSON",
                 f"'{name}' fills the foreground but has no subject definition or reference",
                 "Either add that character's locked reference or remove the foreground person.")
+
+    return findings
+
+
+def audit_prompt_set(shots: list[dict]) -> list[dict]:
+    """Cross-shot consistency checks: dialogue repetition, scene env lock, and voice ref lock."""
+    findings: list[dict] = []
+    seen_lines: list[tuple[str, str, str]] = []
+    scene_env_refs: dict[str, set[str]] = {}
+    speaker_voice_refs: dict[str, set[str]] = {}
+
+    for shot in shots:
+        sid = str(shot.get("shot", "?"))
+        prompt = shot.get("prompt", "")
+        refs = picture_refs(shot)
+
+        for match in DIALOGUE_LINE.finditer(prompt):
+            raw_line = match.group(1).strip()
+            norm = _normalize_dialogue(raw_line)
+            if len(norm) < 4:
+                continue
+            for prev_sid, prev_raw, prev_norm in seen_lines:
+                if prev_sid == sid:
+                    continue
+                if _text_similarity(norm, prev_norm) >= 0.72:
+                    findings.append({
+                        "shot": sid,
+                        "severity": "review",
+                        "code": "CROSS_SHOT_DIALOGUE_REPEAT",
+                        "detail": f"dialogue repeats shot {prev_sid} ('{raw_line[:30]}' vs '{prev_raw[:30]}')",
+                        "fix": "Remove redundant exposition or replace one beat with a silent reaction or new tactical turn.",
+                    })
+                    break
+            seen_lines.append((sid, raw_line, norm))
+
+        scene_id = str(shot.get("scene", "")).strip()
+        if scene_id:
+            envs = {
+                str(r.get("file", "")).strip()
+                for r in refs
+                if "scene" in str(r.get("file", "")).lower() or str(r.get("role", "")).lower() == "environment"
+            }
+            envs.discard("")
+            if envs:
+                prev_envs = scene_env_refs.setdefault(scene_id, set())
+                if prev_envs and envs.isdisjoint(prev_envs):
+                    findings.append({
+                        "shot": sid,
+                        "severity": "block",
+                        "code": "SCENE_ENV_REF_DRIFT",
+                        "detail": f"scene '{scene_id}' switches environment ref to {sorted(envs)} (previously {sorted(prev_envs)})",
+                        "fix": "Bind the same locked scene reference set across all shots in the same continuous scene.",
+                    })
+                prev_envs.update(envs)
+
+        speaker_name = str(shot.get("speaker", "")).strip()
+        audio_refs = shot.get("audio_refs", [])
+        if speaker_name and isinstance(audio_refs, list):
+            clean_audio = {str(a).strip() for a in audio_refs if str(a).strip()}
+            if clean_audio:
+                prev_audio = speaker_voice_refs.setdefault(speaker_name, set())
+                if prev_audio and clean_audio != prev_audio:
+                    findings.append({
+                        "shot": sid,
+                        "severity": "block",
+                        "code": "VOICE_REF_DRIFT",
+                        "detail": f"speaker '{speaker_name}' changed audio_refs to {sorted(clean_audio)} (previously {sorted(prev_audio)})",
+                        "fix": "Lock exactly one approved voice reference per speaker across all shots.",
+                    })
+                prev_audio.update(clean_audio)
 
     return findings
 
@@ -148,6 +274,7 @@ def main(argv=None) -> int:
     findings: list[dict] = []
     for shot in shots:
         findings.extend(audit_shot(shot))
+    findings.extend(audit_prompt_set(shots))
     blocks = [f for f in findings if f["severity"] == "block"]
     status = "block" if blocks else "pass"
     report = {"status": status, "prompts": str(args.prompts),

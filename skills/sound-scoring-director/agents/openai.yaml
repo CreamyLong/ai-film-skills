@@ -1,0 +1,4 @@
+interface:
+  display_name: "声音叙事与配乐指导"
+  short_description: "规划全片点乐表、声景能量曲线、战略性静音、主观听觉、声音桥与避让人声的配乐主题变奏。"
+  default_prompt: "Use $sound-scoring-director to design a spotting sheet, soundscape arc, strategic silence, and vocal-safe scoring plan."

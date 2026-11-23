@@ -91,6 +91,7 @@ Task-specific briefs, prerequisite/asset checks, workflow and resumable handoff 
 - [`references/creation-workflows.md`](../../../skills/film-production-orchestrator/references/creation-workflows.md)
 - [`references/orchestration-loop.md`](../../../skills/film-production-orchestrator/references/orchestration-loop.md)
 - [`references/routing-cases.md`](../../../skills/film-production-orchestrator/references/routing-cases.md)
+- [`references/studio-golden-pipeline.md`](../../../skills/film-production-orchestrator/references/studio-golden-pipeline.md)
 
 **Distribution notices in new ZIP builds**
 

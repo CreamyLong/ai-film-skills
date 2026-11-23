@@ -104,12 +104,15 @@ An evidence pack plus a severity-ranked review report; it does not generate, rep
 
 **References**
 
+- [`references/director-aesthetic-review.md`](../../../skills/omni-review/references/director-aesthetic-review.md)
 - [`references/model-behavior.md`](../../../skills/omni-review/references/model-behavior.md)
 - [`references/qwen-mm-plugins.md`](../../../skills/omni-review/references/qwen-mm-plugins.md)
 - [`references/repair-matrix.md`](../../../skills/omni-review/references/repair-matrix.md)
 - [`references/review-tiers.md`](../../../skills/omni-review/references/review-tiers.md)
 - [`references/seam-review.md`](../../../skills/omni-review/references/seam-review.md)
+- [`references/story-comprehension-gate.md`](../../../skills/omni-review/references/story-comprehension-gate.md)
 - [`references/verdict-schema.md`](../../../skills/omni-review/references/verdict-schema.md)
+- [`references/voice-anchor-check.md`](../../../skills/omni-review/references/voice-anchor-check.md)
 
 **Deterministic helpers**
 
@@ -117,6 +120,8 @@ An evidence pack plus a severity-ranked review report; it does not generate, rep
 - [`scripts/omni_review.py`](../../../skills/omni-review/scripts/omni_review.py)
 - [`scripts/repair_plan.py`](../../../skills/omni-review/scripts/repair_plan.py)
 - [`scripts/seam_review.py`](../../../skills/omni-review/scripts/seam_review.py)
+- [`scripts/story_comprehension_review.py`](../../../skills/omni-review/scripts/story_comprehension_review.py)
+- [`scripts/voice_anchor_check.py`](../../../skills/omni-review/scripts/voice_anchor_check.py)
 
 **Other packaged files**
 

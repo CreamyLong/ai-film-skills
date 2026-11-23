@@ -1,0 +1,4 @@
+interface:
+  display_name: "全片色彩脚本与视觉统筹"
+  short_description: "规划全片/整季的光色情绪演变曲线（Color Script）与风险优先试拍统筹表（Stripboard）。"
+  default_prompt: "Use $color-script-lookdev to design a full-film color script and a risk-first production stripboard."

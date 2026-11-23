@@ -33,19 +33,24 @@ flowchart TB
     D --> V["按需选择视觉风格<br/>赛博朋克·史诗·奇幻·恐怖·黑色<br/>爱情·战争·武侠·仙侠·硬科幻·古风"]
     V --> A["人物／场景／道具／声音资产<br/>character-asset · scene-asset · prop-asset · sound-asset<br/>按请求交设计／提示词、参考图或样音<br/>图片与样音经用户审阅后锁定"]
     A -. "需要调整时" .-> V
-    V --> B["分镜与摄影设计<br/>ai-storyboard-director 5.8.6"]
+    V --> B["分镜与摄影设计<br/>ai-storyboard-director 5.9.0"]
     A --> B
     X --> B
     B <--> R["保存与恢复<br/>导演意图·已选镜头·场景状态"]
     B -. "需要创意思路时" .-> C["创意镜头文字候选<br/>观看过程·作用·取舍<br/>不自动生成或写入主方案"]
     C -. "用户明确采用后局部合并" .-> B
     B --> P["按请求交分镜或提示词<br/>分镜可读设计·提示词六模块"]
+    P -. "生成前验证台词与节奏" .-> ANI["2D有声动态故事板<br/>animatic-previs"]
+    ANI -. "修台词时长或反应气口" .-> B
     P -. "明确要求实际白模预演时" .-> PRE["3D白模预演<br/>whitebox-previs-executor"]
     PRE -. "修改机位或节奏" .-> B
     PRE -. "已明确要求实际视频时" .-> G["实际视频生成<br/>produce-ai-video 统筹制作<br/>调用视频模型与生成工具"]
+    ANI -. "节奏成立进入视频生成" .-> G
     P -. "明确要求实际视频时" .-> G
-    G --> E["选片·剪辑·对白／音效／音乐"]
-    E --> Q["完整播放审查与修复"]
+    G --> E["剪辑导演与NLE工程<br/>film-editing-director<br/>选条·J/L-cut·EDL/OTIO/FCPXML"]
+    E --> SND["声音叙事与配乐指导<br/>sound-scoring-director<br/>点乐表·静音·避让对白"]
+    SND --> FIN["调色统一与视效精修<br/>color-vfx-finishing<br/>跨镜匹配·屏幕合成·局部挽救"]
+    FIN --> Q["完整播放审查与修复<br/>omni-review（T1-T8）"]
     Q --> F["用户验收与成片交付"]
     T -. "按需选择专项生产编排" .-> SHORT["短剧生产控制合同<br/>ai-short-drama-production<br/>按请求分镜或六模块提示词"]
 ```
@@ -65,14 +70,14 @@ flowchart TB
 
 分镜入口在明确作品目录内保存导演意图、已选镜头、进入/退出状态和来源哈希，并恢复当前场所需知识。保存与恢复、明确几何检查、设计语义审阅、用户审美和真实视频效果分别验证。程序不自动评判好不好看，也不能强制所有聊天入口执行。
 
-## 25项影视职责与1项网页辅助
+## 34项影视职责与1项网页辅助
 
-计数口径：本仓库分发 **24项常规＋3项实验＝27个模块**，其中25项用于影视、1项用于网页。工作流另列外部仙侠技能，因此是 **26项影视职责＋1项网页辅助**；外部仙侠不计入本仓库27个模块、54份双语指南或ZIP。
+计数口径：本仓库分发 **32项常规＋3项实验＝35个模块**，其中34项用于影视、1项用于网页。工作流另列外部仙侠技能，因此是 **35项影视职责＋1项网页辅助**；外部仙侠不计入本仓库35个模块、70份双语指南或ZIP。
 
 | # | Skill | 职责与交付 | 分发/使用边界 |
 |---|---|---|---|
 | 1 | [director-agent](skills/zh-CN/director-agent.md) | 剧本创作、编辑、诊断；导演方案；明确需要时另编译AI执行剧本 | 常规；已有批准导演方案不重新导演 |
-| 2 | [ai-storyboard-director](skills/zh-CN/ai-storyboard-director.md) | 5.8.6分镜、观看画框与摄影、FCML按需检索、分阶段提示词、作品内保存与恢复 | 当前源码5.8.6；媒体与用户审美状态另列，[5.8.6发布](https://github.com/62656456/ai-film-skills/releases/tag/ai-storyboard-director-v5.8.6)与当前分镜源码一致；v1.4.0仍冻结为5.7.2 |
+| 2 | [ai-storyboard-director](skills/zh-CN/ai-storyboard-director.md) | 5.9.0分镜、观看画框与摄影、微表演与默戏调度、FCML按需检索、分阶段提示词、作品内保存与恢复 | 当前源码5.9.0；媒体与用户审美状态另列，v1.4.0仍冻结为5.7.2 |
 | 3 | [short-drama-develop](skills/zh-CN/short-drama-develop.md) | 点子、小说或多集草稿→创作简报、故事引擎、系列弧与分集地图 | 新增源码包；题材卡只做内部校准；多集逐字节索引续跑；实战待验 |
 | 4 | [short-drama-write](skills/zh-CN/short-drama-write.md) | 按故事引擎与分集地图写完整单集剧本：场景因果、对白、声音事实、节拍与时长 | 新增源码包；按集批量续写；实战待验 |
 | 5 | [character-asset](skills/zh-CN/character-asset.md) | 人物主参考、必要视图、身份和状态合同 | 按请求交提示词或实际图；用户审阅后锁定 |
@@ -96,13 +101,22 @@ flowchart TB
 | 23 | [d-data-analysis-semantic-layer](skills/zh-CN/d-data-analysis-semantic-layer.md) | 用户批准后校验、版本化写入与回读 | 目标和批准来自当前任务；已存知识仍检查时效 |
 | 24 | [film-production-orchestrator](skills/zh-CN/film-production-orchestrator.md) | 统一创作入口、任务路径、前置资产、专业交接与问题分诊，跟踪当前终点 | 可独立规划；实际调度依赖宿主与可用角色/工具，不内置模型或生成授权 |
 | 25 | [guofeng-visual-director](skills/zh-CN/guofeng-visual-director.md) | 古风文化、空间、人物器物、构图光色与完整图像提示词 | 候选实验包；不自动视为历史准确还原 |
-| 26 | [model-select](skills/zh-CN/model-select.md) | 按产物选生成模型、参数与回退顺序，写明不要用的情况与一致性红线 | 新增源码包；清单随环境变化，未实测能力按不可用 |
+| 26 | [model-select](skills/zh-CN/model-select.md) | 按产物与镜头功能选型生成模型、多模型混排护栏、参数与回退顺序 | 新增源码包；清单随环境变化，未实测能力按不可用 |
+| 27 | [omni-review](skills/zh-CN/omni-review.md) | 成片多模态审判（T1–T7 机械与故事复述 + 可选 T8 导演监看） | 仅审查定位，不改写或重渲；人类导演做最终判决 |
+| 28 | [color-script-lookdev](skills/zh-CN/color-script-lookdev.md) | 全片/整季宏观光色演变曲线（Color Script）与风险优先试拍统筹表（Stripboard） | 新增源码包；实战待验 |
+| 29 | [animatic-previs](skills/zh-CN/animatic-previs.md) | 生成视频前的 2D 有声动态故事板（Animatic）时序审计与 FFmpeg 预演渲染 | 新增源码包；实战待验 |
+| 30 | [film-editing-director](skills/zh-CN/film-editing-director.md) | 按表演真实度挑条选片、心理 J/L-cut 与蒙太奇节奏，导出 EDL/OTIO/FCPXML | 新增源码包；实战待验 |
+| 31 | [sound-scoring-director](skills/zh-CN/sound-scoring-director.md) | 全片点乐表、声景能量曲线、战略性静音、主观听觉、主题变奏与对白频段避让 | 新增源码包；实战待验 |
+| 32 | [color-vfx-finishing](skills/zh-CN/color-vfx-finishing.md) | 跨镜色彩连续性审计、屏幕/文字贴图合成、局部挽救分流与片头字幕美学 | 新增源码包；实战待验 |
+| 33 | [contemporary-realism-design](skills/zh-CN/contemporary-realism-design.md) | 当代写实、生活流、家庭职场自然光与冷面宽景喜剧视觉语法 | 新增源码包；实战待验 |
+| 34 | [animation-manju-director](skills/zh-CN/animation-manju-director.md) | 2D/3D 风格化动画一拍二节奏与冲击帧，以及动态漫 A/B/C 分层视差工艺 | 新增源码包；实战待验 |
+| 35 | [commercial-mv-director](skills/zh-CN/commercial-mv-director.md) | TVC 广告与产品真值展示、曲式驱动 MV、观察式纪录片导演方案 | 新增源码包；实战待验 |
 | 辅助 | [web-design-director](skills/zh-CN/web-design-director.md) | 作品站、资产库、工作台和网页展示 | 只用于明确网页或应用界面任务；仓库README维护不触发建站 |
 
-十一种视觉路线＝八项常规类型＋实验硬科幻＋外部仙侠＋古风候选。选择取决于作品，不要求一次加载十一项，也不把风格名变成统一色表或固定镜头。
+十二种视觉路线＝九项常规类型（含当代写实与喜剧）＋实验硬科幻＋外部仙侠＋古风候选。选择取决于作品，不要求一次加载全部，也不把风格名变成统一色表或固定镜头。
 
 ## 证据与当前边界
 
 本轮21张视觉成果均已由用户接受，其中19张为原创生成静帧，2张为原创网页原型的真实浏览器截图；原幅展示及逐文件状态见[展示清单](showcase/manifest.json)。这只证明这些具体结果已被接受；没有旧版同题A/B，也没有跨任务稳定性或真人可用性研究。完整视频仍须生成、完整播放、修复并单独验收。
 
-当前源码的分镜入口为5.8.6，已按明确用户指令采用；首轮测试中的已知问题与审美接受状态分别保留。v1.4.0 Release仍是含5.7.2的冻结快照，v1.3.0是含5.4.4的更早快照；另行分发的5.6独立Preview有自己的标签和范围。更新源码、构建ZIP、推送Git和发布新Release是不同动作，见[安装说明](INSTALLATION.md)。
+当前源码的分镜入口为5.9.0，已按明确用户指令采用；首轮测试中的已知问题与审美接受状态分别保留。v1.4.0 Release仍是含5.7.2的冻结快照，v1.3.0是含5.4.4的更早快照；另行分发的5.6独立Preview有自己的标签和范围。更新源码、构建ZIP、推送Git和发布新Release是不同动作，见[安装说明](INSTALLATION.md)。

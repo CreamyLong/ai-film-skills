@@ -1,0 +1,4 @@
+interface:
+  display_name: "调色统一、视效合成与精修"
+  short_description: "执行跨镜色彩匹配与审计、屏幕/文字贴图合成、局部挽救分流及片头字幕美学包装。"
+  default_prompt: "Use $color-vfx-finishing to audit cross-shot color drift, plan shot rescue/compositing, and unify finishing."

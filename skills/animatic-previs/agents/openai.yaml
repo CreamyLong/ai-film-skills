@@ -1,0 +1,4 @@
+interface:
+  display_name: "动态故事板与节奏预演"
+  short_description: "在烧算力生成视频前，用静帧与配音快速组装有声 Animatic 并审计台词时长、气口与全片节奏。"
+  default_prompt: "Use $animatic-previs to audit storyboard pacing and build a playable 2D animatic before video generation."

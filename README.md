@@ -6,15 +6,15 @@
 
 为 AI 影视、短片与剧情视频创作者准备的独立 Agent Skills。不知道选哪个时，从 **影视创作总控 `film-production-orchestrator`** 开始，直接说目标；也可单独使用专业技能，沿流程交接已确认的决定。
 
-**27 个独立源码包 · 24 项常规 + 3 项实验 · 54 份中英说明**
+**35 个独立源码包 · 32 项常规 + 3 项实验 · 70 份中英说明**
 
 [全部技能](#skills) · [完整工作流程](#workflow) · [功能与作品](#features) · [安装与调用](#install) · [证据与边界](#evidence) · [版本更新](#updates)
 
 **简体中文** · [English](#english-overview) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md)
 
-![Regular packages](https://img.shields.io/badge/regular_packages-24-FF6B35?style=flat-square)
+![Regular packages](https://img.shields.io/badge/regular_packages-32-FF6B35?style=flat-square)
 ![Experimental packages](https://img.shields.io/badge/experimental_packages-3-D6A756?style=flat-square)
-![Bilingual guides](https://img.shields.io/badge/bilingual_guides-54-7ED6A5?style=flat-square)
+![Bilingual guides](https://img.shields.io/badge/bilingual_guides-70-7ED6A5?style=flat-square)
 [![Validate Skills](https://github.com/CreamyLong/ai-film-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/CreamyLong/ai-film-skills/actions/workflows/validate.yml)
 [![skills.sh](https://skills.sh/b/62656456/ai-film-skills)](https://skills.sh/62656456/ai-film-skills)
 [![License](https://img.shields.io/badge/license-Apache--2.0-5B8CFF?style=flat-square)](LICENSE)
@@ -39,18 +39,21 @@
 
 <a id="skills"></a>
 
-## 全部 27 个技能：什么时候用，拿到什么
+## 全部 35 个技能：什么时候用，拿到什么
 
-下列 24 项常规包和 3 项实验包都在仓库中。每一项均可单独选择，链接直接打开对应中文说明；[完整源码与版本目录](SKILL_CATALOG.md)和[英文说明](docs/skills/INDEX.md)另列。
+下列 32 项常规包和 3 项实验包都在仓库中。每一项均可单独选择，链接直接打开对应中文说明；[完整源码与版本目录](SKILL_CATALOG.md)和[英文说明](docs/skills/INDEX.md)另列。
 
-### 编剧、导演与剧本 · 4 项
+### 编剧、导演、视觉统筹与专项形态 · 7 项
 
 | 技能 | 什么时候用 | 直接交付什么 |
 |---|---|---|
 | [编剧与导演](docs/skills/zh-CN/director-agent.md)<br/>`director-agent` | 从点子或小说写剧本，修改场景与对白，诊断人物行动和因果；分镜前需要导演判断 | 可读剧本、替换段落、诊断或导演方案；明确需要时另编译 AI 执行剧本 |
-| [分镜与摄影](docs/skills/zh-CN/ai-storyboard-director.md)<br/>`ai-storyboard-director` | 已有故事或导演方案，需要决定观看顺序、人物调度、摄影、时间和连续性 | 创意拍法备选、可读分镜或一条六模块视频母提示词；按需查询 FCML，并保存恢复已选镜头决定 |
+| [分镜与摄影](docs/skills/zh-CN/ai-storyboard-director.md)<br/>`ai-storyboard-director` | 已有故事或导演方案，需要决定观看顺序、人物调度、微表演/默戏、摄影、时间和连续性 | 创意拍法备选、可读分镜或一条六模块视频母提示词；按需查询 FCML，并保存恢复已选镜头决定 |
+| [全片色彩脚本与视觉统筹](docs/skills/zh-CN/color-script-lookdev.md)<br/>`color-script-lookdev` | 开机与建资产前需要规划全片/整季宏观光色情绪曲线，以及先测高难 Hero Shot 的风险优先试拍表 | 全片 `color_script.json`、光色演变表、风险优先 Stripboard 及确定性校验报告；新增源码包，实战待验 |
 | [短剧开发](docs/skills/zh-CN/short-drama-develop.md)<br/>`short-drama-develop` | 从一句话点子、小说、粗纲或多集草稿出发，需要题材、受众、看点和集数落成结构化设定 | 创作简报、故事引擎、系列弧、分集地图；题材卡只做内部校准，多集输入逐字节索引续跑；新增源码包，实战待验 |
 | [短剧剧本](docs/skills/zh-CN/short-drama-write.md)<br/>`short-drama-write` | 故事引擎和分集地图已定，需要把单集写成可拍摄的 Markdown 剧本 | 完整单集剧本：场景因果、对白、声音事实、节拍与时长预算；按集批量续写不丢已接受决定；新增源码包，实战待验 |
+| [动画与漫剧导演](docs/skills/zh-CN/animation-manju-director.md)<br/>`animation-manju-director` | 执导 2D 赛璐珞/厚涂、三渲二、定格动画或动态漫（漫剧），避免混入真人写实摄影词 | 锁媒介动画导演方案、一拍二/冲击帧节奏、A/B/C 动态漫分级分镜与逐项风格提示词；新增源码包，实战待验 |
+| [商业广告、MV与纪录片导演](docs/skills/zh-CN/commercial-mv-director.md)<br/>`commercial-mv-director` | 执导 TVC 商业广告、产品展示片、音乐驱动 MV 或观察式纪录片 | 3 秒钩子与转化弧/产品真值路线、曲式切点与口型策略、纪录片 A/B-roll 与真实再现伦理方案；新增源码包，实战待验 |
 
 ### 人物、场景、道具与声音资产 · 4 项
 
@@ -61,7 +64,7 @@
 | [道具资产](docs/skills/zh-CN/prop-asset.md)<br/>`prop-asset` | 设计道具整体形制、比例、结构、材质、持用和变化状态 | 整体与必要结构细节的参考任务、提示词及道具合同；按请求和工具条件生成参考图，视图由实际设计问题决定 |
 | [声音资产](docs/skills/zh-CN/sound-asset.md)<br/>`sound-asset` | 为有台词的角色选角并锁定音色，或建立跨场复用的环境声底、标志音效和音乐主题 | 音色设计、逐条撰写的试音任务、演绎基线，以及含声源、权利和审听状态的声音合同；按请求、工具条件和授权生成样音，用户审听后锁定 |
 
-### 类型视觉与美术 · 8 项
+### 类型视觉与美术 · 9 项
 
 这些技能把题材要求落实到光色、空间、材质、构图和动作。它们服务于已有故事、资产与镜头，输出当前任务需要的视觉方案或提示词参数；实际出图按请求和工具条件进入。
 
@@ -75,14 +78,20 @@
 | [爱情](docs/skills/zh-CN/romance-design.md)<br/>`romance-design` | 用距离、视线、接触和双向行动表现关系 | 亲密关系的视觉方案、光影材质参数和提示词；配色服从具体人物关系 |
 | [战争与军事视觉](docs/skills/zh-CN/war-design.md)<br/>`war-design` | 军事人物装备、场景道具、战斗与小队画面 | 军事视觉顾问设计、完整图像提示词、按请求生成的实际图片与画面审查；为已定镜头补充视觉和声音要求 |
 | [武侠](docs/skills/zh-CN/wuxia-design.md)<br/>`wuxia-design` | 兵器、步法、支撑、发力及东方空间 | 兵器路径、接触反应、衣发反馈、材质和动作节奏的视觉设计与提示词参数 |
+| [当代写实与喜剧](docs/skills/zh-CN/contemporary-realism-design.md)<br/>`contemporary-realism-design` | 当代家庭、职场、社会派生活流与冷幽默喜剧 | 自然光与实用光、真实生活空间密度、普通人质感与冷面宽景喜剧构图；新增源码包，实战待验 |
 
-### 制作总控与短剧控制 · 4 项
+### 预演、制作总控、剪辑、声音叙事与后期精修 · 9 项
 
 | 技能 | 什么时候用 | 直接交付什么 |
 |---|---|---|
 | [影视创作总控](docs/skills/zh-CN/film-production-orchestrator.md)<br/>`film-production-orchestrator` | 不知道选哪个技能；从一句话、参考视频、音乐或产品开始，或需要诊断修复 | 识别目标与终点、安排前置资产和专业任务、检查交接并持续推进；宿主能力不足时明确缺口，纯文本不自动生成媒体 |
-| [生成模型选型](docs/skills/zh-CN/model-select.md)<br/>`model-select` | 不确定该用哪个生成模型、参数怎么定、失败后按什么顺序回退 | 按产物给出路线、模型标识、参数、不要用的情况与回退顺序；不提供模型或额度，未验证能力按不可用 |
+| [动态故事板与节奏预演](docs/skills/zh-CN/animatic-previs.md)<br/>`animatic-previs` | 烧视频 GPU 前，想用静帧/关键帧加试读或锁定配音提前听看全片节奏与台词超窗 | 清单与时序节奏审计报告，以及获授权且具备 FFmpeg 时的可播放 2D Animatic MP4；新增源码包，实战待验 |
+| [生成模型选型](docs/skills/zh-CN/model-select.md)<br/>`model-select` | 不确定该用哪个生成模型、如何多引擎混排、参数怎么定与失败回退顺序 | 按产物给出路线、模型标识、参数、多模型混排护栏、不要用的情况与回退顺序；未验证能力按不可用 |
 | [实际视频生产](docs/skills/zh-CN/produce-ai-video.md)<br/>`produce-ai-video` | 明确要实际视频、真实单镜测试或最终成片 | 统筹生成、选片、剪辑、对白音效、完整播放与修复；工具和授权齐全时交可播放媒体 |
+| [剪辑导演与时间线工程](docs/skills/zh-CN/film-editing-director.md)<br/>`film-editing-director` | 挑条选片、设计心理 J/L-cut 与蒙太奇节奏，或导出达芬奇/Premiere/剪映可读时间线 | 选条与剪辑方案、镜长节奏审计，以及帧精确 CMX 3600 EDL / OTIO / FCPXML 工程导出；新增源码包，实战待验 |
+| [声音叙事与配乐指导](docs/skills/zh-CN/sound-scoring-director.md)<br/>`sound-scoring-director` | 设计全片点乐表、声景能量曲线、战略性静音、主观听觉、声音桥与避让对白的配乐主题变奏 | 经校验的 `spotting_sheet.json`、声景与配乐创作指令及对白频段/铺满疲劳审计；新增源码包，实战待验 |
+| [调色统一、视效合成与精修](docs/skills/zh-CN/color-vfx-finishing.md)<br/>`color-vfx-finishing` | 同场跳色匹配、手机屏幕/带字道具贴图合成、高表演镜头局部挽救，或片头字幕安全区包装 | 跨镜色彩漂移量化审计（含校正建议）、视效合成与局部挽救分流单及字幕包装规范；新增源码包，实战待验 |
+| [成片审判](docs/skills/zh-CN/omni-review.md)<br/>`omni-review` | 用多模态模型审查角色身份、烧录字幕、空间连续性、切点声音、伪影、故事复述与可选 T8 导演监看 | 带具体帧/秒证据的分级缺陷清单与修复路由计划；始终由人做最终判决 |
 | [短剧生产控制](docs/skills/zh-CN/ai-short-drama-production.md)<br/>`ai-short-drama-production` | 已有短剧创作决定，需要把生产信息接起来、补齐缺口 | 节拍合同、资产索引、调度图、布光图、动作账本、草图转镜头说明；按请求交五列分镜或六模块母提示词。常规分发，独立合同已提供；实片效果待验，宿主启用需实际安装确认 |
 
 ### 研究与知识审核 · 2 项
@@ -108,7 +117,7 @@
 | [3D 白模预演](docs/skills/zh-CN/whitebox-previs-executor.md)<br/>`whitebox-previs-executor` | 已有镜头，要检查真实 3D 机位、视差、基础走位或已支持的短动作 | 运行条件齐全时交可播放 MP4、编译与验证记录，可选工程；打斗限定已实现代理和已通过动作门的规格 |
 | [古风视觉](docs/skills/zh-CN/guofeng-visual-director.md)<br/>`guofeng-visual-director` | 设计古风人物服饰、建筑器物、生活空间和光色 | 完整视觉方案、图像提示词、受控变体或诊断；区分历史还原、架空和风格化，当前为 0.1.1 实验候选 |
 
-**外部仙侠入口**：[xianxia-visual-director](https://github.com/liyue-aigc/xianxia-visual-director)用于仙侠世界、天宫巨构与写实摄影。本仓库只链接上游，不分发它的源码或 ZIP。它不计入上述 27 个包和 54 份指南；仓库本身是 **26 项影视相关技能 + 1 项网页辅助技能**。
+**外部仙侠入口**：[xianxia-visual-director](https://github.com/liyue-aigc/xianxia-visual-director)用于仙侠世界、天宫巨构与写实摄影。本仓库只链接上游，不分发它的源码或 ZIP。它不计入上述 35 个包和 70 份指南；仓库本身是 **34 项影视相关技能 + 1 项网页辅助技能**。
 
 <a id="workflow"></a>
 <a id="从输入到成片完整工作流"></a>
@@ -148,7 +157,7 @@ flowchart TB
 
 导演 Agent 处理人物为什么行动、对白改变什么、场景怎样把状态传到下一场。分镜导演处理观众从哪里看、先知道什么、何时看见关键变化。已有的表演、情绪或镜头被认可后，局部改稿继续保留它们。
 
-当前分镜 5.8.6 先比较同剧情下的起点、转折和终点：对象在框内多大，哪些关系同时可见，空区和遮挡怎样影响信息。选定观看方案后，才安排摄影机制；包内 **115 个 FCML 机制**用于按需检索与绑定，不代替创作选择。
+当前分镜 5.9.0 先比较同剧情下的起点、转折和终点：对象在框内多大，哪些关系同时可见，空区和遮挡怎样影响信息，并新增面向 AI 视频的微表演辞典与双人同框单说单听默戏调度。选定观看方案后，才安排摄影机制；包内 **115 个 FCML 机制**用于按需检索与绑定，不代替创作选择。
 
 ### 让人物、场景、道具在不同镜头中仍属于同一个世界
 
@@ -448,7 +457,7 @@ npx --yes skills@latest add CreamyLong/ai-film-skills --list
 npx --yes skills@latest add CreamyLong/ai-film-skills --skill ai-storyboard-director --agent codex --copy --yes
 ```
 
-[完整安装说明](docs/INSTALLATION.md) · [宿主兼容与实际验证范围](docs/COMPATIBILITY.md) · [54份中英指南](docs/skills/INDEX.md)
+[完整安装说明](docs/INSTALLATION.md) · [宿主兼容与实际验证范围](docs/COMPATIBILITY.md) · [70份中英指南](docs/skills/INDEX.md)
 
 ### 三种常见起点
 
@@ -502,9 +511,9 @@ npx --yes skills@latest add CreamyLong/ai-film-skills --skill ai-storyboard-dire
 
 ## English overview
 
-Open Film Skills is a repository of **27 independent Agent Skills: 24 regular and 3 experimental**, with 54 English/Simplified Chinese guides. It covers screenplay writing and directing, reusable character/scene/prop/sound assets, eight genre visual routes, cinematography and prompts, actual video production, short-drama control, market research, approved knowledge updates, web interfaces, hard science fiction, guofeng and bounded 3D previs.
+Open Film Skills is a repository of **35 independent Agent Skills: 32 regular and 3 experimental**, with 70 English/Simplified Chinese guides. It covers screenplay writing and directing, full-film color scripts and risk-first stripboards, reusable character/scene/prop/sound assets, nine genre visual routes (including contemporary realism and comedy), animation/manju and commercial/MV/documentary direction, cinematography and micro-acting prompts, 2D audible animatic previs, multi-model routing and actual video production, montage editing with EDL/OTIO/FCPXML NLE exports, sound/scoring spotting sheets, cross-shot color matching and VFX/shot-rescue finishing, short-drama control, market research, approved knowledge updates, web interfaces, hard science fiction, guofeng and bounded 3D previs.
 
-Choose a Skill by the task and deliverable listed above. Existing approved decisions pass to the next stage. Current Storyboard Director source and the new release are **5.8.6**; the frozen **v1.4.0** archive still contains **5.7.2**. Native host support, actual media execution and user acceptance are verified separately. External xianxia is linked upstream and is not part of the 24 redistributed packages.
+Choose a Skill by the task and deliverable listed above. Existing approved decisions pass to the next stage. Current Storyboard Director source is **5.9.0**; the historical **v1.4.0** archive still contains **5.7.2**. Native host support, actual media execution and user acceptance are verified separately. External xianxia is linked upstream and is not part of the 32 redistributed packages.
 
 [English guides](docs/skills/INDEX.md) · [Installation](docs/INSTALLATION.md) · [Source catalog](SKILL_CATALOG.md)
 
@@ -548,7 +557,7 @@ Choose a Skill by the task and deliverable listed above. Existing approved decis
 
 | 获取入口 | 实际版本与用途 |
 |---|---|
-| [当前仓库源码](skills/ai-storyboard-director/SKILL.md) | 分镜导演 **5.8.6**；其他包以实际源码和声明的版本为准。当前安装使用检出的源码 |
+| [当前仓库源码](skills/ai-storyboard-director/SKILL.md) | 分镜导演 **5.9.0**；其他包以实际源码和声明的版本为准。当前安装使用检出的源码 |
 | [分镜5.8.6当前下载](https://github.com/62656456/ai-film-skills/releases/tag/ai-storyboard-director-v5.8.6) | 与当前分镜源码一致；包括六模块新顺序、电影摄影和按任务选择专业光学，以及制作编译衔接 |
 | [v1.4.0历史冻结下载](https://github.com/62656456/ai-film-skills/releases/tag/v1.4.0) | 分镜 **5.7.2**；21个单包与18常规包套装。旧归档不随当前源码更新 |
 | [v1.3.0历史下载](https://github.com/62656456/ai-film-skills/releases/tag/v1.3.0) | 分镜 **5.4.4**及旧清单，旧案例保留 `SELF-AUDIT ONLY` 原标识 |

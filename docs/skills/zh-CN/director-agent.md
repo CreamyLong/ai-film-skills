@@ -125,6 +125,7 @@
 **确定性辅助脚本**
 
 - [`scripts/novel_index.py`](../../../skills/director-agent/scripts/novel_index.py)
+- [`scripts/story_bible_check.py`](../../../skills/director-agent/scripts/story_bible_check.py)
 
 **其他随包文件**
 
