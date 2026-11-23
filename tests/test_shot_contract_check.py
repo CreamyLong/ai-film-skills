@@ -81,6 +81,59 @@ class ShotContractTests(unittest.TestCase):
                            "detailed_description:\n[Shot 1] Close-up over B's shoulder onto A at the table.")}
         self.assertIn("UNANCHORED_FOREGROUND_PERSON", codes(shot))
 
+    def test_phone_screen_facing_paradox_blocks_until_ots_or_back_facing_declared(self):
+        bad = {"shot": "09", "refs": [ref(1, "a_face.png"), ref(2, "room.png", "environment")],
+               "prompt": ("<Picture 1> is <Subject 1> (S1), A.\n<Picture 2> is the room.\n"
+                          "detailed_description:\n[Shot 1] Medium shot front view. A looks down at his phone "
+                          "and the screen shows a transfer alert message.")}
+        self.assertIn("OBJECT_FACING_PARADOX", codes(bad))
+
+        bad_zh = {"shot": "09b", "refs": [ref(1, "a_face.png"), ref(2, "room.png", "environment")],
+                  "prompt": ("<Picture 1> is <Subject 1> (S1), A.\n<Picture 2> is the room.\n"
+                             "detailed_description:\n[Shot 1] 正面中近景，他低头看手机，屏幕上显示一条红字消息。")}
+        self.assertIn("OBJECT_FACING_PARADOX", codes(bad_zh))
+
+        safe_back = {"shot": "09c", "refs": [ref(1, "a_face.png"), ref(2, "room.png", "environment")],
+                     "prompt": ("<Picture 1> is <Subject 1> (S1), A.\n<Picture 2> is the room.\n"
+                                "detailed_description:\n[Shot 1] 正面中近景，他低头看手机，手机背面朝向镜头，屏幕朝向人物面部。")}
+        self.assertNotIn("OBJECT_FACING_PARADOX", codes(safe_back))
+
+        safe_ots = {"shot": "09d", "refs": [ref(1, "a_face.png"), ref(2, "room.png", "environment")],
+                    "prompt": ("<Picture 1> is <Subject 1> (S1), A.\n<Picture 2> is the room.\n"
+                               "detailed_description:\n[Shot 1] Over-the-shoulder shot as A looks at his phone; "
+                               "the screen shows a blurred notification glow.")}
+        self.assertNotIn("OBJECT_FACING_PARADOX", codes(safe_ots))
+
+    def test_multi_shot_in_single_prompt_blocks_without_recipe(self):
+        morph = {"shot": "10", "refs": [ref(1, "a_face.png"), ref(2, "room.png", "environment")],
+                 "prompt": ("<Picture 1> is <Subject 1> (S1), A.\n<Picture 2> is the room.\n"
+                            "detailed_description:\n[Shot 1] Wide shot entering door.\n"
+                            "[Shot 2] Extreme close-up turning around.")}
+        self.assertIn("MULTI_SHOT_MORPH_RISK", codes(morph))
+
+        allowed = dict(morph, multi_shot_recipe=True)
+        self.assertNotIn("MULTI_SHOT_MORPH_RISK", codes(allowed))
+
+    def test_cross_shot_dialogue_repeat_and_env_voice_drift_caught(self):
+        shots = [
+            {
+                "shot": "01", "scene": "SC01", "speaker": "Lin",
+                "audio_refs": ["voices/lin_v1.wav"],
+                "refs": [ref(1, "a_face.png"), ref(2, "scenes/office_a.png", "environment")],
+                "prompt": "detailed_description:\n[Shot 1] <Subject 1> (S1) says, <d>[Chinese] 你早就知道这件事不对劲。</d>",
+            },
+            {
+                "shot": "02", "scene": "SC01", "speaker": "Lin",
+                "audio_refs": ["voices/lin_other.wav"],
+                "refs": [ref(1, "a_face.png"), ref(2, "scenes/office_b.png", "environment")],
+                "prompt": "detailed_description:\n[Shot 1] <Subject 1> (S1) says, <d>[Chinese] 你早就知道这件事不对劲！</d>",
+            },
+        ]
+        set_codes = {f["code"] for f in gate.audit_prompt_set(shots)}
+        self.assertIn("CROSS_SHOT_DIALOGUE_REPEAT", set_codes)
+        self.assertIn("SCENE_ENV_REF_DRIFT", set_codes)
+        self.assertIn("VOICE_REF_DRIFT", set_codes)
+
 
 if __name__ == "__main__":
     unittest.main()

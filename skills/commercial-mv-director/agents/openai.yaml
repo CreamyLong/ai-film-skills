@@ -1,0 +1,4 @@
+interface:
+  display_name: "商业广告、MV 与纪录片导演"
+  short_description: "提供 TVC 广告与产品真值展示、曲式驱动 MV、以及观察式纪录片的专项导演方法论。"
+  default_prompt: "Use $commercial-mv-director to direct a TVC commercial, product film, music video, or documentary treatment."

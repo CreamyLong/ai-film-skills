@@ -1,0 +1,4 @@
+interface:
+  display_name: "剪辑导演与时间线工程"
+  short_description: "负责 AI 素材挑条选片、蒙太奇与心理 J/L-cut 节奏设计，并导出 EDL/OTIO/FCPXML 非编工程。"
+  default_prompt: "Use $film-editing-director to design montage pacing, selects, and export frame-accurate NLE timelines."

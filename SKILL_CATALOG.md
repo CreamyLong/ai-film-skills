@@ -1,10 +1,10 @@
 # 全部技能目录 / Skill catalog
 
-当前分镜源码为 **5.8.6**：以5.7.7为基础，保留摄影、光色、打戏和空间规则，加入FCML离线机制与起中终画框比较。当前版本通过仓库源码安装；v1.4.0归档仍冻结为5.7.2，不能用旧归档代表现行源码。
+当前分镜源码为 **5.9.0**：以5.8.6为基础，保留摄影、光色、打戏、FCML离线机制与起中终画框比较，新增面向 AI 视频的微表演辞典与双人同框单说单听默戏调度。当前版本通过仓库源码安装；v1.4.0归档仍冻结为5.7.2，不能用旧归档代表现行源码。
 
 > **仓库身份**：当前源码与安装入口是 `CreamyLong/ai-film-skills`。下方 Release ZIP 与下载链接指向历史归档仓库 `62656456/ai-film-skills`，尚未迁移；历史资产原样保留，不代表当前源码位置。
 
-**本仓库27个源码包：24项常规＋3项实验；54份英文/简体中文指南。** 此页列出每包实际用途、源码版本和直接文件入口，GitHub仓库首页是[README](README.md)。
+**本仓库35个源码包：32项常规＋3项实验；70份英文/简体中文指南。** 此页列出每包实际用途、源码版本和直接文件入口，GitHub仓库首页是[README](README.md)。
 
 [完整工作流](docs/WORKFLOW.md) · [全部双语指南](docs/skills/INDEX.md) · [安装](docs/INSTALLATION.md) · [原创版权与商用](COMMERCIAL_USE.md)
 
@@ -27,7 +27,10 @@ python scripts/install_skill.py <skill-name> --platform codex
 | 技能 / 职责 | 逐项用途 | 当前源码版本 | 分发 | 入口 |
 |---|---|---|---|---|
 | `director-agent`<br/>编剧与导演 | 写作、改稿、对白与人物因果诊断；导演方案和条件式AI执行剧本 | — | 常规 | [运行正文](skills/director-agent/SKILL.md) · [中文说明](docs/skills/zh-CN/director-agent.md) · [EN](docs/skills/en/director-agent.md) · [v1.4.0历史 ZIP](https://github.com/62656456/ai-film-skills/releases/download/v1.4.0/director-agent.zip) |
-| `ai-storyboard-director`<br/>分镜与摄影 | 设计起中终观看画框、摄影和六模块提示词；按需查询FCML并保存恢复选中决定 | 5.8.6 | 常规 | [运行正文](skills/ai-storyboard-director/SKILL.md) · [中文说明](docs/skills/zh-CN/ai-storyboard-director.md) · [EN](docs/skills/en/ai-storyboard-director.md) · [5.8.6 ZIP](https://github.com/62656456/ai-film-skills/releases/download/ai-storyboard-director-v5.8.6/ai-storyboard-director.zip) |
+| `ai-storyboard-director`<br/>分镜与摄影 | 设计起中终观看画框、摄影、AI微表演/默戏调度和六模块提示词；按需查询FCML并保存恢复选中决定 | 5.9.0 | 常规 | [运行正文](skills/ai-storyboard-director/SKILL.md) · [中文说明](docs/skills/zh-CN/ai-storyboard-director.md) · [EN](docs/skills/en/ai-storyboard-director.md) · [5.8.6历史 ZIP](https://github.com/62656456/ai-film-skills/releases/download/ai-storyboard-director-v5.8.6/ai-storyboard-director.zip) |
+| `color-script-lookdev`<br/>色彩脚本与视觉统筹 | 规划全片/整季宏观光色情绪演变曲线（Color Script）与风险优先 Hero Shot 试拍统筹表（Stripboard） | — | 常规；新增源码包，实战待验 | [运行正文](skills/color-script-lookdev/SKILL.md) · [中文说明](docs/skills/zh-CN/color-script-lookdev.md) · [EN](docs/skills/en/color-script-lookdev.md) · [源码安装](docs/INSTALLATION.md) |
+| `commercial-mv-director`<br/>商业广告、MV与纪录片导演 | 执导 TVC 商业广告与产品真值展示、曲式驱动 MV、以及严守真实与再现伦理边界的纪录片 | — | 常规；新增源码包，实战待验 | [运行正文](skills/commercial-mv-director/SKILL.md) · [中文说明](docs/skills/zh-CN/commercial-mv-director.md) · [EN](docs/skills/en/commercial-mv-director.md) · [源码安装](docs/INSTALLATION.md) |
+| `animation-manju-director`<br/>动画与漫剧导演 | 2D赛璐珞/厚涂/三渲二/定格动画一拍二节奏与冲击帧，以及动态漫 A/B/C 三档分层视差工艺 | — | 常规；新增源码包，实战待验 | [运行正文](skills/animation-manju-director/SKILL.md) · [中文说明](docs/skills/zh-CN/animation-manju-director.md) · [EN](docs/skills/en/animation-manju-director.md) · [源码安装](docs/INSTALLATION.md) |
 | `short-drama-develop`<br/>短剧开发 | 点子、小说、粗纲或多集草稿→创作简报、故事引擎、系列弧与分集地图 | — | 常规；新增源码包，实战待验 | [运行正文](skills/short-drama-develop/SKILL.md) · [中文说明](docs/skills/zh-CN/short-drama-develop.md) · [EN](docs/skills/en/short-drama-develop.md) · 源码安装 |
 | `short-drama-write`<br/>短剧剧本 | 按已定故事引擎与分集地图写完整单集 Markdown 剧本，含场景因果、对白、声音事实与节拍时长 | — | 常规；新增源码包，实战待验 | [运行正文](skills/short-drama-write/SKILL.md) · [中文说明](docs/skills/zh-CN/short-drama-write.md) · [EN](docs/skills/en/short-drama-write.md) · 源码安装 |
 
@@ -56,6 +59,7 @@ python scripts/install_skill.py <skill-name> --platform codex
 | `romance-design`<br/>爱情 | 距离、视线、接触和双向行动表达关系，不固定粉色、暖光或拥抱 | — | 常规 | [运行正文](skills/romance-design/SKILL.md) · [中文说明](docs/skills/zh-CN/romance-design.md) · [EN](docs/skills/en/romance-design.md) · [v1.4.0 ZIP](https://github.com/62656456/ai-film-skills/releases/download/v1.4.0/romance-design.zip) |
 | `war-design`<br/>战争电影视觉顾问 | 战争光色与空间、军事服装装备、场景道具、故事战斗、小队画面和实际审查；保留类型参数接口 | 1.0.0 | 常规 | [运行正文](skills/war-design/SKILL.md) · [中文说明](docs/skills/zh-CN/war-design.md) · [EN](docs/skills/en/war-design.md) · [v1.4.0 ZIP](https://github.com/62656456/ai-film-skills/releases/download/v1.4.0/war-design.zip) |
 | `wuxia-design`<br/>武侠 | 兵器、步法、支撑、衣发反馈与东方空间的可观察参数 | — | 常规 | [运行正文](skills/wuxia-design/SKILL.md) · [中文说明](docs/skills/zh-CN/wuxia-design.md) · [EN](docs/skills/en/wuxia-design.md) · [v1.4.0 ZIP](https://github.com/62656456/ai-film-skills/releases/download/v1.4.0/wuxia-design.zip) |
+| `contemporary-realism-design`<br/>当代写实与喜剧 | 当代生活流、家庭职场自然光与真实陈设密度、以及冷面宽景喜剧视觉语法 | — | 常规；新增源码包，实战待验 | [运行正文](skills/contemporary-realism-design/SKILL.md) · [中文说明](docs/skills/zh-CN/contemporary-realism-design.md) · [EN](docs/skills/en/contemporary-realism-design.md) · [源码安装](docs/INSTALLATION.md) |
 
 ## Production, product, and research
 
@@ -66,7 +70,11 @@ python scripts/install_skill.py <skill-name> --platform codex
 | `film-production-orchestrator`<br/>影视创作总控 | 默认入口；按短剧、参考广告、MV、产品片或修复目标安排前置需求、专业交接与验收，跟踪到本次终点 | — | 常规；真实宿主调度与实片待验 | [运行正文](skills/film-production-orchestrator/SKILL.md) · [中文说明](docs/skills/zh-CN/film-production-orchestrator.md) · [EN](docs/skills/en/film-production-orchestrator.md) · 源码安装 |
 | `model-select`<br/>生成模型选型 | 按产物选生成模型、参数与回退顺序：静帧、单镜视频、多参考身份、长镜分段、配音与音乐；写明不要用的情况与一致性红线 | — | 常规；新增源码包，选型规则待实战验证 | [运行正文](skills/model-select/SKILL.md) · [中文说明](docs/skills/zh-CN/model-select.md) · [EN](docs/skills/en/model-select.md) · 源码安装 |
 | `produce-ai-video`<br/>实际视频生产 | 统筹实际生成、选片、剪辑、对白音效、完整播放审查与修复 | — | 常规 | [运行正文](skills/produce-ai-video/SKILL.md) · [中文说明](docs/skills/zh-CN/produce-ai-video.md) · [EN](docs/skills/en/produce-ai-video.md) · [5.8.6同步发布 ZIP](https://github.com/62656456/ai-film-skills/releases/download/ai-storyboard-director-v5.8.6/produce-ai-video.zip) |
-| `omni-review`<br/>成片审判 | 用多模态模型审查角色身份、烧录字幕、空间连续性、切点声音与伪影；输出带帧/秒证据的缺陷清单 | — | 常规 | [运行正文](skills/omni-review/SKILL.md) · [中文说明](docs/skills/zh-CN/omni-review.md) · [EN](docs/skills/en/omni-review.md) |
+| `omni-review`<br/>成片审判 | 用多模态模型审查角色身份、烧录字幕、空间连续性、切点声音、伪影、故事复述与可选 T8 导演监看；输出带帧/秒证据的缺陷清单 | — | 常规 | [运行正文](skills/omni-review/SKILL.md) · [中文说明](docs/skills/zh-CN/omni-review.md) · [EN](docs/skills/en/omni-review.md) · [源码安装](docs/INSTALLATION.md) |
+| `animatic-previs`<br/>动态故事板与节奏预演 | 生成视频前用分镜静帧+配音组装有声 2D Animatic，确定性审计台词超窗、反应气口与镜长节奏 | — | 常规；新增源码包，实战待验 | [运行正文](skills/animatic-previs/SKILL.md) · [中文说明](docs/skills/zh-CN/animatic-previs.md) · [EN](docs/skills/en/animatic-previs.md) · [源码安装](docs/INSTALLATION.md) |
+| `film-editing-director`<br/>剪辑导演与时间线工程 | 按表演真实度挑条选片、心理 J/L-cut 与蒙太奇节奏，并导出 EDL/OTIO/FCPXML 非编工程 | — | 常规；新增源码包，实战待验 | [运行正文](skills/film-editing-director/SKILL.md) · [中文说明](docs/skills/zh-CN/film-editing-director.md) · [EN](docs/skills/en/film-editing-director.md) · [源码安装](docs/INSTALLATION.md) |
+| `sound-scoring-director`<br/>声音叙事与配乐指导 | 规划全片点乐表、声景能量曲线、战略性静音、主观听觉、主题变奏与 200Hz–4kHz 对白避让审计 | — | 常规；新增源码包，实战待验 | [运行正文](skills/sound-scoring-director/SKILL.md) · [中文说明](docs/skills/zh-CN/sound-scoring-director.md) · [EN](docs/skills/en/sound-scoring-director.md) · [源码安装](docs/INSTALLATION.md) |
+| `color-vfx-finishing`<br/>调色统一、视效合成与精修 | 跨镜色彩匹配量化审计、手机/屏幕与带字道具平面跟踪合成、高表演镜头局部挽救及字幕美学 | — | 常规；新增源码包，实战待验 | [运行正文](skills/color-vfx-finishing/SKILL.md) · [中文说明](docs/skills/zh-CN/color-vfx-finishing.md) · [EN](docs/skills/en/color-vfx-finishing.md) · [源码安装](docs/INSTALLATION.md) |
 | `ai-short-drama-production`<br/>短剧控制 | 五列分镜＋一条六模块母提示词；现行六模块已对齐，文本验证通过，实片待验 | — | 常规；未部署 | [运行正文](skills/ai-short-drama-production/SKILL.md) · [中文说明](docs/skills/zh-CN/ai-short-drama-production.md) · [EN](docs/skills/en/ai-short-drama-production.md) · [5.8.6同步发布 ZIP](https://github.com/62656456/ai-film-skills/releases/download/ai-storyboard-director-v5.8.6/ai-short-drama-production.zip) |
 | `web-design-director`<br/>网页辅助 | 明确网页或应用界面任务时设计与审核；仓库README维护不触发建站 | 1.3.0 | 常规 | [运行正文](skills/web-design-director/SKILL.md) · [中文说明](docs/skills/zh-CN/web-design-director.md) · [EN](docs/skills/en/web-design-director.md) · [v1.4.0 ZIP](https://github.com/62656456/ai-film-skills/releases/download/v1.4.0/web-design-director.zip) |
 | `d-official-market-analysis`<br/>市场研究 | 根据当前可验证来源研究题材、平台、受众与制作机会，保留数据局限 | — | 常规 | [运行正文](skills/d-official-market-analysis/SKILL.md) · [中文说明](docs/skills/zh-CN/d-official-market-analysis.md) · [EN](docs/skills/en/d-official-market-analysis.md) · [v1.4.0 ZIP](https://github.com/62656456/ai-film-skills/releases/download/v1.4.0/d-official-market-analysis.zip) |
@@ -114,7 +122,7 @@ python scripts/install_skill.py <skill-name> --platform codex
 
 [xianxia-visual-director](https://github.com/liyue-aigc/xianxia-visual-director)只提供上游链接，不再分发其源码或ZIP；上游尚无已核实再分发许可。十种视觉路线为八项常规类型、实验硬科幻和外部仙侠。
 
-本仓库27包＝26项影视＋1项网页辅助；另计外部仙侠后，完整工作流是27项影视职责＋1项网页辅助。外部项不计入27包或54份指南。
+本仓库35包＝34项影视＋1项网页辅助；另计外部仙侠后，完整工作流是35项影视职责＋1项网页辅助。外部项不计入35包或70份指南。
 
 ## 实际证据与返修
 

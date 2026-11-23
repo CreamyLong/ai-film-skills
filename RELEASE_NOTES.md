@@ -1,6 +1,14 @@
 # Release notes
 
-## Source update — 2026-11-13 / sound assets and character sheet
+## Source update — 2026-11-23 / Full directorial pipeline completion
+
+- Add five core production-stage packages with deterministic Python scripts: `animatic-previs` (2D audible storyreel & pacing audit via `build_animatic.py`), `film-editing-director` (montage craft, take selection & CMX 3600 EDL/OTIO/FCPXML export via `export_nle_timeline.py`), `sound-scoring-director` (spotting sheet, strategic silence, subjective sound & 200Hz–4kHz vocal-carve audit via `spotting_sheet_check.py`), `color-vfx-finishing` (cross-shot color continuity audit via `color_continuity_audit.py`, screen/text plate compositing, shot rescue & title/subtitle aesthetics), and `color-script-lookdev` (full-film color script & risk-first Hero Shot stripboard via `color_script_check.py`).
+- Add three genre and format specialist packages: `contemporary-realism-design` (contemporary realism, slice-of-life & deadpan comedy visual grammar), `animation-manju-director` (2D/3D stylized animation timing on-twos/on-threes, impact frames & A/B/C dynamic manju craft), and `commercial-mv-director` (TVC commercials & product truth, musical-form MVs, and documentary A/B-roll ethics).
+- Upgrade `ai-storyboard-director` (5.9.0) with AI micro-acting & two-shot silent-listening blocking (`references/ai-performance-and-silent-acting.md`), `omni-review` with T8 Director's Monitor (`references/director-aesthetic-review.md`), `model-select` and `produce-ai-video` with multi-model candidate dialect routing (`unverified` until host-tested) and cross-engine color/grain matching rules, and `film-production-orchestrator` with expanded role codes and routing cases.
+- The source tree now holds 32 regular and 3 experimental packages, 35 modules, with 70 bilingual guides. All eight new packages install from source only; no release archive contains them yet.
+- Evidence: repository validators, bilingual guide regeneration, independence checks and deterministic unit tests pass. Real-film user acceptance for the new packages remains pending.
+
+## Historical source update — 2026-11-13 / sound assets and character sheet
 
 - Add `sound-asset` as the fourth asset package: character voice casting, voice source, a reference sample set and performance baseline, plus reusable ambience beds, signature effects and music themes. Reference use, cloning, upload, paid generation and commercial delivery are separate authorizations; only user listening approves a sample.
 - Give the orchestrator a `SOUND_ASSET` role with routing cases for unprepared voices, voice drift between clips and speakers that cannot be told apart.

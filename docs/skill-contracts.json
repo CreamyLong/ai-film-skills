@@ -3182,14 +3182,308 @@
           "zh-CN": "blocker 大于零时成片只能算候选；模型没报问题不等于通过。"
         }
       ]
+    },
+    {
+      "name": "animatic-previs",
+      "family": "video-production",
+      "status": "packaged",
+      "title": {
+        "en": "Animatic Previs — 2D Audible Storyreel & Pacing Audit",
+        "zh-CN": "Animatic 动态故事板与节奏预演"
+      },
+      "purpose": {
+        "en": "Assemble storyboard panels or keyframes with scratch or locked audio into a frame-accurate 2D animatic and pacing audit before spending video-generation GPU budget.",
+        "zh-CN": "在投入视频生成算力之前，将分镜图或关键帧与试读/锁定音频组装成帧精确 2D 有声动态故事板并审计台词时窗、气口与全片节奏。"
+      },
+      "standalone": {
+        "en": "An audited animatic manifest, deterministic timing/pacing report, and an optional FFmpeg-rendered MP4 animatic when authorized.",
+        "zh-CN": "一份经校验的动态故事板清单、确定性时序与节奏审计报告，以及获授权且具备 FFmpeg 时的可播放 Animatic MP4。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks and deterministic script tests only. Real-film validation pending.",
+        "zh-CN": "新增源码包；已完成结构检查与脚本回归测试，实片验证待验。"
+      },
+      "cannot": {
+        "en": "It does not prove final video-model motion, lip-sync, identity consistency, or audience aesthetic acceptance.",
+        "zh-CN": "不能证明最终视频模型的运动执行、口型同步、角色一致性或观众审美接受。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      },
+      "extra_workflow": [
+        {
+          "en": "Run scripts/build_animatic.py audit to catch dialogue overflow, tight breathing room, missing reaction space after major turns, late opening hooks, and metronome shot monotony before rendering.",
+          "zh-CN": "渲染前先运行 scripts/build_animatic.py audit，拦下台词超窗、气口过紧、重话缺反应、开场钩子滞后与连续等长镜节奏。"
+        }
+      ]
+    },
+    {
+      "name": "film-editing-director",
+      "family": "video-production",
+      "status": "packaged",
+      "title": {
+        "en": "Film Editing Director — Montage Craft & NLE Turnover",
+        "zh-CN": "剪辑导演与 NLE 时间线工程"
+      },
+      "purpose": {
+        "en": "Own take selection by performance truth, montage pacing, psychological J/L-cut and match-cut architecture, picture lock, and deterministic CMX 3600 EDL, OTIO, and FCPXML NLE exports.",
+        "zh-CN": "负责按表演真实度挑条选片、蒙太奇节奏、心理 J/L-cut 与动作匹配剪辑、锁画交接，以及确定性导出 CMX 3600 EDL、OTIO 与 FCPXML 非编时间线。"
+      },
+      "standalone": {
+        "en": "A selects and cut plan, pacing diagnostics, and frame-accurate EDL/OTIO/FCPXML timeline exports for external NLEs.",
+        "zh-CN": "选条与剪辑方案、镜长节奏诊断报告，以及可供外部非编软件导入的帧精确 EDL/OTIO/FCPXML 时间线文件。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks and deterministic exporter tests only. Real-film validation pending.",
+        "zh-CN": "新增源码包；已完成结构检查与导出器回归测试，实片验证待验。"
+      },
+      "cannot": {
+        "en": "It does not generate new video footage, replace actual full-speed playback viewing, or certify host NLE conform without verification.",
+        "zh-CN": "不生成新视频素材，不替代全速看片，也不在未实测回链的情况下证明具体非编宿主已完好套底。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      },
+      "extra_workflow": [
+        {
+          "en": "Run scripts/export_nle_timeline.py to validate rational timebases, cut motives, and pacing spread, and emit CMX 3600 EDL, OpenTimelineIO JSON, and FCPXML v1.10.",
+          "zh-CN": "运行 scripts/export_nle_timeline.py 校验有理数时基、切点动机与镜长方差，并导出 CMX 3600 EDL、OpenTimelineIO JSON 与 FCPXML v1.10。"
+        }
+      ]
+    },
+    {
+      "name": "sound-scoring-director",
+      "family": "sound",
+      "status": "packaged",
+      "title": {
+        "en": "Sound & Scoring Director — Spotting Sheet & Soundscape Arc",
+        "zh-CN": "声音叙事与配乐指导"
+      },
+      "purpose": {
+        "en": "Design the film-wide soundscape energy arc, spotting sheet, strategic silence, subjective hearing transformations, narrative sound bridges, leitmotif evolution, and 200Hz–4kHz vocal-safe scoring cues.",
+        "zh-CN": "规划全片声景能量曲线、点乐表（Spotting Sheet）、战略性静音、主观听觉、叙事声音桥、主题动机跨集变奏与避让 200Hz–4kHz 对白频段的配乐指令。"
+      },
+      "standalone": {
+        "en": "A validated spotting sheet JSON, soundscape energy plan, per-cue scoring/SFX creative directions, and vocal-clash/silence-fatigue audit report.",
+        "zh-CN": "经校验的点乐表 JSON、全片声景能量规划、逐条配乐/主观音效创作指令，以及对白频段冲突与铺满疲劳审计报告。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks and spotting-audit script tests only. Real-film validation pending.",
+        "zh-CN": "新增源码包；已完成结构检查与点乐表审计测试，实片验证待验。"
+      },
+      "cannot": {
+        "en": "It does not replace voice casting/audition contracts, generate licensed music files without authorized tools, or certify final broadcast mix loudness.",
+        "zh-CN": "不替代单角色音色选角合同，不绕过授权生成商用音乐，也不证明最终母版混音响度达标。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      },
+      "extra_workflow": [
+        {
+          "en": "Run scripts/spotting_sheet_check.py to block music cues overlapping dialogue without a vocal_carve strategy and flag wall-to-wall music fatigue with zero strategic silence.",
+          "zh-CN": "运行 scripts/spotting_sheet_check.py 拦下与对白重叠却未写对白频段避让策略的配乐，并提示缺少战略性静音的铺满疲劳。"
+        }
+      ]
+    },
+    {
+      "name": "color-vfx-finishing",
+      "family": "video-production",
+      "status": "packaged",
+      "title": {
+        "en": "Color, VFX & Finishing — Shot Matching, Compositing & Shot Rescue",
+        "zh-CN": "调色统一、视效合成与后期精修"
+      },
+      "purpose": {
+        "en": "Unify cross-shot exposure, black floor, white balance, and film texture; route screen/text plate compositing and targeted shot rescue versus rerendering; and design title/subtitle aesthetics within safe zones.",
+        "zh-CN": "执行跨镜头色彩匹配与质感统一、手机屏幕与带字道具平面跟踪合成、高表演镜头局部挽救与重生成分流，以及安全区内的片头字幕美学设计。"
+      },
+      "standalone": {
+        "en": "A cross-shot color continuity audit with CDL-style deltas, VFX/shot-rescue triage plan, and title/subtitle styling specification.",
+        "zh-CN": "带校正建议的跨镜色彩连续性审计报告、视效合成与局部挽救分流单，以及片头字幕排版规范。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks and color-audit script tests only. Real-film validation pending.",
+        "zh-CN": "新增源码包；已完成结构检查与色彩审计回归测试，实片验证待验。"
+      },
+      "cannot": {
+        "en": "It cannot fabricate real HDR/Log dynamic range from 8-bit SDR renders or replace human full-speed inspection of composited edges.",
+        "zh-CN": "不能把 8-bit SDR 生成素材伪造成真 HDR/Log，也不能替代人工全速核对合成边缘与闪烁。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      },
+      "extra_workflow": [
+        {
+          "en": "Run scripts/color_continuity_audit.py against each scene's hero reference frame to measure luminance, black-floor P05, and white-balance RGB drift before grading.",
+          "zh-CN": "运行 scripts/color_continuity_audit.py 对照每场 Hero 基准帧量化检测亮度、暗部黑位 P05 与白平衡 RGB 漂移并给出匹配建议。"
+        }
+      ]
+    },
+    {
+      "name": "color-script-lookdev",
+      "family": "director",
+      "status": "packaged",
+      "title": {
+        "en": "Color Script & Lookdev — Full-Film Visual Arc & Risk-First Stripboard",
+        "zh-CN": "全片色彩脚本与风险优先统筹"
+      },
+      "purpose": {
+        "en": "Design the macro color script across an entire film or season and build a risk-first production stripboard that schedules hardest Hero Shot POC gates before bulk generation.",
+        "zh-CN": "在建立单个资产前规划全片/整季的宏观色彩情绪演变曲线（Color Script），并按制作风险排序制定先验高难 Hero Shot 的统筹表（Stripboard）。"
+      },
+      "standalone": {
+        "en": "A validated color_script.json, macro visual progression table, risk-first stripboard schedule, and deterministic audit report.",
+        "zh-CN": "经校验的 color_script.json、全片光色演变表、风险优先试拍统筹表与确定性审计报告。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks and color-script audit tests only. Real-film validation pending.",
+        "zh-CN": "新增源码包；已完成结构检查与色彩脚本校验测试，实片验证待验。"
+      },
+      "cannot": {
+        "en": "It does not replace per-character or per-location asset reference contracts and does not authorize paid batch generation.",
+        "zh-CN": "不替代单个角色、场景或道具的参考图合同，也不授权启动付费批量生成。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      },
+      "extra_workflow": [
+        {
+          "en": "Run scripts/color_script_check.py to flag unmotivated continuous-time light jumps, flat multi-scene visual arcs, and missing POC gates for high-risk scenes.",
+          "zh-CN": "运行 scripts/color_script_check.py 检查连续时段内无动机光色突变、全片视觉曲线扁平以及高风险场次缺失 POC 试拍门。"
+        }
+      ]
+    },
+    {
+      "name": "contemporary-realism-design",
+      "family": "genre",
+      "status": "packaged",
+      "title": {
+        "en": "Contemporary Realism & Comedy Visual Design",
+        "zh-CN": "当代写实、生活流与喜剧视觉设计"
+      },
+      "purpose": {
+        "en": "Provide naturalistic lighting, lived-in contemporary spatial density, ordinary human textures, and deadpan wide-frame comedy visual grammar with standard style_route/style_module handoffs.",
+        "zh-CN": "为当代写实剧、生活流、家庭职场与喜剧提供自然光、真实居住/职场陈设密度、普通人质感与冷面宽景喜剧视觉语法，保留标准 style_route/style_module 接口。"
+      },
+      "standalone": {
+        "en": "Observable contemporary-drama or comedy visual directions, prompts, and anti-studio-gloss diagnostics.",
+        "zh-CN": "可观察的当代写实或喜剧视觉方案、完整提示词与去棚拍滤镜假感诊断。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks only. Real-task visual acceptance pending.",
+        "zh-CN": "新增源码包；仅完成结构检查，真实成图验收待验。"
+      },
+      "cannot": {
+        "en": "It does not replace screenplay causality, rewrite locked character/location assets, or generate media without host tools.",
+        "zh-CN": "不替代剧本因果写作，不覆写已锁定资产外观，也不能在无宿主工具时直接出图。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      }
+    },
+    {
+      "name": "animation-manju-director",
+      "family": "storyboard",
+      "status": "packaged",
+      "title": {
+        "en": "Animation & Dynamic Manju Director",
+        "zh-CN": "动画与漫剧导演工艺"
+      },
+      "purpose": {
+        "en": "Direct 2D cel, painterly, stylized 3D, stop-motion animation and dynamic manju with stepped timing (on-twos/on-threes), anticipation/smear/impact frames, and A/B/C motion tiers without live-action contamination.",
+        "zh-CN": "执导 2D 赛璐珞、厚涂/水墨、三渲二、定格动画与动态漫（漫剧），落实时序抽帧（一拍二/三）、蓄力残影冲击帧与 A/B/C 三档动态漫分级，避免混入真人写实摄影污染。"
+      },
+      "standalone": {
+        "en": "Medium-locked stylized animation or dynamic-manju directing plans, tiered shot lists, and individually authored prompts.",
+        "zh-CN": "锁定媒介质感的动画或动态漫导演方案、分级分镜表与逐项撰写的风格化提示词。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks only. Real-animation validation pending.",
+        "zh-CN": "新增源码包；仅完成结构检查，真实动画成片效果待验。"
+      },
+      "cannot": {
+        "en": "It does not render animation frames or guarantee consistent lineart across unverified video engines without real review.",
+        "zh-CN": "不直接渲染动画画面，也不能在未经实测的视频引擎上保证线稿完全零漂移。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      }
+    },
+    {
+      "name": "commercial-mv-director",
+      "family": "director",
+      "status": "packaged",
+      "title": {
+        "en": "Commercial, MV & Documentary Director",
+        "zh-CN": "商业广告、MV 与纪录片导演"
+      },
+      "purpose": {
+        "en": "Direct TVC commercials and product films (3-second hooks, conversion arcs, product truth/packshots), music-form-driven MVs (bar/phrase cuts, performance sync routes), and observational documentaries with ethical AI recreation boundaries.",
+        "zh-CN": "执导 TVC 商业广告与产品展示片（3 秒钩子、转化弧、产品真值与落版）、曲式驱动 MV（乐句切点、口型/舞蹈路线）及严守真实与再现伦理边界的纪录片。"
+      },
+      "standalone": {
+        "en": "Format-specific director treatments, conversion/musical-form/A-B-roll shot breakdowns, and hybrid AI-plus-compositing production routes.",
+        "zh-CN": "对应形态的导演阐述、转化/曲式/A-B-roll 分镜架构以及 AI 与实拍/后期合成混合路线。"
+      },
+      "status_label": {
+        "en": "New source package; structural checks only. Commercial/MV production validation pending.",
+        "zh-CN": "新增源码包；仅完成结构检查，商业与 MV 实片验收待验。"
+      },
+      "cannot": {
+        "en": "It cannot fabricate unverified product claims, invent BPM/timecodes without reading actual audio, or pass AI recreations off as real documentary footage.",
+        "zh-CN": "不编造未经证实的产品功效数据，不在未听原曲时虚构 BPM/时间码，也不把 AI 意象再现冒充真实纪录录像。"
+      },
+      "download": {
+        "state": "source_only",
+        "source_install": "docs/INSTALLATION.md",
+        "note": {
+          "en": "No release snapshot yet; install from the current source tree.",
+          "zh-CN": "尚无发布快照；从当前源码树安装。"
+        }
+      }
     }
   ],
   "distribution": {
-    "regular_packages": 18,
+    "regular_packages": 32,
     "experimental_packages": 3,
-    "total_packages": 21,
-    "bilingual_guides": 42,
-    "source_storyboard_version": "5.8.6",
+    "total_packages": 35,
+    "bilingual_guides": 70,
+    "source_storyboard_version": "5.9.0",
     "historical_release": "v1.3.0",
     "historical_release_storyboard_version": "5.4.4",
     "preview": "Separately labeled 5.6 standalone Preview; not the current complete-studio Release",

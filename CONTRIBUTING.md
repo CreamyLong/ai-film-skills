@@ -27,7 +27,7 @@ Production heuristics (for example "do not chain unrelated shots with 0 overlap"
 
 ## Keep the GitHub reading guide in sync
 
-Every module has one English and one Simplified Chinese human-readable guide. These 54 pages explain the runtime contract; they do not replace it.
+Every module has one English and one Simplified Chinese human-readable guide. These 70 pages explain the runtime contract; they do not replace it.
 
 Install the repository-only validation dependency and run the negative regression suite before changing packaging, installation, frontmatter, or data validators:
 

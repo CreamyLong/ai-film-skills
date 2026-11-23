@@ -1,0 +1,4 @@
+interface:
+  display_name: "动画与漫剧导演工艺"
+  short_description: "提供 2D/3D 风格化动画与动态漫（漫剧）的一拍二节奏、冲击帧、形变夸张与分层视差导演语言。"
+  default_prompt: "Use $animation-manju-director to design stylized 2D/3D animation or dynamic manju staging and timing."

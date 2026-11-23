@@ -52,6 +52,8 @@ description: 用多模态模型充当成片“审判员”，审查已生成的 
 
 **T7 故事复述（整集）**：六层都查的是“像不像、连不连续”，这一层查“盲看观众能不能把故事讲清楚”。整集组装后用 `scripts/story_comprehension_review.py --video <成片.mp4>`，模型不看剧本复述 setting/goals/events/turn/cliffhanger，并列出 confusions；判定阈值和系列级用法见 [references/story-comprehension-gate.md](references/story-comprehension-gate.md)。它不能判“好不好看”，只能判“讲没讲清”。
 
+**T8 导演监看（表演与节奏辅助，可选）**：当机械零穿帮但成片仍显“僵、平、像 AI 念稿”时，按 [references/director-aesthetic-review.md](references/director-aesthetic-review.md) 从表演活人感、倾听张力、节奏呼吸与画面视觉重心给出带时间码证据的观察建议；T8 永远保持 `review_required`，不自动判为机械 blocker，最终艺术判断归人类导演。
+
 ## 4. 判定规则
 
 分三级，禁止只写“有问题”：

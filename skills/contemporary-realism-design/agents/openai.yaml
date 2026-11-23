@@ -1,0 +1,4 @@
+interface:
+  display_name: "当代写实与喜剧视觉设计"
+  short_description: "为当代写实、家庭职场、生活流与喜剧提供自然光、真实空间密度与喜剧冷幽默构图参数。"
+  default_prompt: "Use $contemporary-realism-design to design naturalistic contemporary drama or comedy visual direction."

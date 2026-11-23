@@ -150,5 +150,37 @@
   {
     "query": "我想做短剧，但不知道用哪个技能",
     "expect": "film-production-orchestrator"
+  },
+  {
+    "query": "在烧 GPU 生成视频前，帮我把分镜图和配音剪成一条有声动态故事板 animatic 验证节奏",
+    "expect": "animatic-previs"
+  },
+  {
+    "query": "帮我挑条选片、设计心理 J/L-cut 蒙太奇节奏，并把时间线导出成达芬奇能打开的 EDL 和 OTIO",
+    "expect": "film-editing-director"
+  },
+  {
+    "query": "给整集做一份点乐表和声景能量曲线，标出哪里该战略性静音以及配乐如何避让对白频段",
+    "expect": "sound-scoring-director"
+  },
+  {
+    "query": "同场几个镜头的肤色和黑位跳变严重，手机屏幕文字也糊了，帮我做跨镜调色匹配和后期贴图挽救方案",
+    "expect": "color-vfx-finishing"
+  },
+  {
+    "query": "开机前帮我规划整部片子的色彩脚本 Color Script 和先测高难 Hero Shot 的风险优先统筹表",
+    "expect": "color-script-lookdev"
+  },
+  {
+    "query": "我要拍当代职场生活流轻喜剧，不要暗黑滤镜，帮我设计自然光和冷面喜剧构图",
+    "expect": "contemporary-realism-design"
+  },
+  {
+    "query": "我要执导 2D 赛璐珞动画和动态漫，用一拍二节奏、冲击帧和分层视差，别混入真人写实摄影词",
+    "expect": "animation-manju-director"
+  },
+  {
+    "query": "帮我拍一条 30 秒产品 TVC 广告和一首曲式驱动的音乐 MV，守住产品真值和乐句切点",
+    "expect": "commercial-mv-director"
   }
 ]

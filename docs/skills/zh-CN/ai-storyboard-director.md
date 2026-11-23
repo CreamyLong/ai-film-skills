@@ -113,6 +113,7 @@
 
 **引用资料**
 
+- [`references/ai-performance-and-silent-acting.md`](../../../skills/ai-storyboard-director/references/ai-performance-and-silent-acting.md)
 - [`references/blocking-emotion-grammar.md`](../../../skills/ai-storyboard-director/references/blocking-emotion-grammar.md)
 - [`references/camera-motion-diagnostics.md`](../../../skills/ai-storyboard-director/references/camera-motion-diagnostics.md)
 - [`references/cinematic-realism-clauses.md`](../../../skills/ai-storyboard-director/references/cinematic-realism-clauses.md)
@@ -128,6 +129,7 @@
 - [`references/framing-and-axis.md`](../../../skills/ai-storyboard-director/references/framing-and-axis.md)
 - [`references/h3-native-av-contract.md`](../../../skills/ai-storyboard-director/references/h3-native-av-contract.md)
 - [`references/optical-shot-selection.md`](../../../skills/ai-storyboard-director/references/optical-shot-selection.md)
+- [`references/physical-commonsense-and-object-facing.md`](../../../skills/ai-storyboard-director/references/physical-commonsense-and-object-facing.md)
 - [`references/production-contract.md`](../../../skills/ai-storyboard-director/references/production-contract.md)
 - [`references/project-visual-style.md`](../../../skills/ai-storyboard-director/references/project-visual-style.md)
 - [`references/reference-design-and-handoff.md`](../../../skills/ai-storyboard-director/references/reference-design-and-handoff.md)

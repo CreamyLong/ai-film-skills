@@ -51,7 +51,14 @@ Worked examples of symptom-to-role assignment. Each case names the observable sy
 |---|---|---|---|
 | Individual clips pass but the film does not read as one story | Screenplay or editing | DIRECTOR, then VIDEO_PRODUCTION | Full playback at normal speed |
 | Novel adaptation loses the causal spine | Source breakdown | DIRECTOR | Source spans against screenplay decisions |
-| Scenes are missing or assembled out of order | Ledger or editing | VIDEO_PRODUCTION | Scene order and completeness against the plan |
+| Scenes are missing or assembled out of order | Ledger or editing | EDITOR, then VIDEO_PRODUCTION | Scene order and completeness against the plan |
+| Unverified pacing or dialogue overflow before spending video GPU | Pre-generation timing | ANIMATIC | Audited manifest and playable 2D storyreel with scratch/locked audio |
+| Whole film looks flat visually or hard Hero Shots fail late | Lookdev & scheduling | LOOKDEV | Full-film color script progression and POC-first stripboard |
+| Wall-to-wall music fatigue, music fights dialogue, or no silence impact | Sound narrative | SOUND_SCORING | Spotting sheet with vocal-range carve and strategic silence cues |
+| Cuts feel mechanical or need NLE handoff (Resolve/Premiere/CapCut) | Editing | EDITOR | Performance-first selects, psychological J/L-cut and EDL/OTIO/FCPXML turnover |
+| Shots jump in skin tone/black floor, screen text garbled, or great take has minor flaw | Finishing | COLOR_VFX | Cross-shot color continuity audit, corner-pin text plate or targeted shot rescue |
+| Stylized animation drifts into glossy 3D realism or manju feels like slideshow | Animation / Manju | ANIMATION_MANJU | Locked cel/painterly/stop-motion rules, on-twos timing and A/B/C motion tiers |
+| Commercial lacks 3-second hook/product truth or MV ignores musical structure | Commercial / MV / Doc | COMMERCIAL_MV | Conversion arc/packshot route, musical-form cut map or documentary A/B-roll boundary |
 | Market or genre question blocks a creative decision | Research | MARKET_RESEARCH, then DIRECTOR | Dated official sources, stated limits |
 
 ## Routing topology

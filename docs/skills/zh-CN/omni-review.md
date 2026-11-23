@@ -104,6 +104,7 @@
 
 **引用资料**
 
+- [`references/director-aesthetic-review.md`](../../../skills/omni-review/references/director-aesthetic-review.md)
 - [`references/model-behavior.md`](../../../skills/omni-review/references/model-behavior.md)
 - [`references/qwen-mm-plugins.md`](../../../skills/omni-review/references/qwen-mm-plugins.md)
 - [`references/repair-matrix.md`](../../../skills/omni-review/references/repair-matrix.md)
