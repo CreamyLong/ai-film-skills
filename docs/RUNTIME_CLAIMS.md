@@ -18,6 +18,7 @@
 | 0 重叠不继承 latent，不能当连续性机制 | `h3-timeline-director.md` | official | 插件 README / 采样层说明 | 是 |
 | turbo 4-step LoRA 配 normal/beta 会崩坏 | `h3-timeline-director.md` | measured | SC001 同镜 normal/beta 输出过曝条纹、换脸 | 是（调度器硬门） |
 | 双人近景在 4 步下不稳定，8 步可用 | `h3-timeline-director.md` §0.3 | measured | EP012 shot04 同提示词对照：4 步出现漂浮红环/巨脸/身份漂移；8 步同镜 9.4 秒两人稳定同框 | 是（双人近景默认 8 步） |
+| 工装 Logo 乱码必须在资产层修，逐镜重渲无效 | `asset-scene-consistency.md` | measured | 2026-11 用 Qwen Image 编辑原资产去字后替换，EP015/EP009 同提示词重渲通过 | 是（资产层一次修复） |
 | 参考图实际内容与提示词声称不符会生成漂浮物件 | `asset-scene-consistency.md` | measured | EP012 把整张正面像标成 “isolates the scar”，H3 在肩头/衣领反复生成红色环 | 是（参考图角色核对） |
 | 双人同框的两句对白会被模型对调说话人 | `h3-timeline-director.md` §0.4 | measured | EP012 shot14：儿子台词由父亲口型说出，父亲台词由儿子口型说出；拆 14A/14B 后各自 pass | 是（逐句拆单人镜） |
 | 带字文件做特写会持续乱码，写“背面朝上/失焦”也压不住 | `h3-timeline-director.md` §0.4 | measured | EP012 shot07 四版、shot12、shot14 均在文件封面生成红字乱码 | 是（文件不进入特写） |
@@ -34,6 +35,9 @@
 | 负向词会召唤被否定对象 | `prompt-compilation-preflight.md` | measured | 本项目 H3 实测，信封/手机/人物被画入 | 否，提示词建议 |
 | 去掉 `<d>` 改无引号写法会导致台词含糊 | `prompt-compilation-preflight.md` | measured | EP008 shot05 对照：旧写法转写为「几许钱…」，官方标签一次说对 | 是（必须用官方标签） |
 | `locked` 会原样保留 TTS 错词 | `h3-timeline-director.md` | measured | EP008 locked_shot11 波形相关 0.9991，内容仍错 | 是 |
+
+| Sol-H3-Spark 在 GB10 上可跑 ref2va，152s 出 warmup 片、82.9s 出 5s 正式片 | `../../.agents/skills/model-routing/SKILL.md` | measured | 2026-11-23 本机：Qwen 9.0s + H3 草稿 30.3s + LTX 精修 42.5s；输出 1344×768/121 帧/24fps；auto_review pass 0 issue | 是（仅横屏 5s） |
+| Sol-H3 输出尺寸写死：草稿 672×384、成片 1344×768、121 帧 | 同上 | measured | configs/default.json；infer.py 无 width/height 参数；竖屏需改适配层 | 是（竖屏项目不适用） |
 
 ## 音频与剪辑
 
