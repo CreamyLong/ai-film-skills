@@ -1,6 +1,6 @@
 ---
 name: model-select
-description: 当用户问“用哪个模型”“这个镜头/这张图/这段配音用什么模型和参数”“为什么生成慢/失败怎么回退”时使用；按当前任务选择生成模型、参数与回退路线——静帧、关键帧、单镜视频、多参考图、长镜分段、配音、音乐分别该用什么，什么情况不要用；含能力边界、一致性红线和失败回退顺序。English triggers include model selection, which model, generation settings, fallback.
+description: 当用户问“用哪个模型”“这个镜头/这张图/这段配音用什么模型和参数”“为什么生成慢/失败怎么回退”时使用；按当前任务选择生成模型、参数与回退路线——静帧、关键帧、单镜视频、多参考图、长镜分段、配音、音乐分别该用什么，什么情况不要用；含能力边界、一致性红线和失败回退顺序。不生成任何媒体，不写提示词正文，不决定剧情、分镜或镜头设计；用户要求实际生成、出片或重渲时走生产环节，本技能只给选型结论与未实测标记。English triggers include model selection, which model, generation settings, fallback.
 ---
 
 # 模型选型（按产物分流）

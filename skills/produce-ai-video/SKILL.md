@@ -1,6 +1,6 @@
 ---
 name: produce-ai-video
-description: 当用户说“继续生产”“重渲这一场”“按 skills 把这场生成”“继续完成 EP”“继续做成片”时使用。Produce or revise an actual playable AI video when the user explicitly requests video generation, an actual video test, or a finished film. Interpret the story, preserve locked directing and storyboard decisions, then generate, edit, add authorized sound, review playback, and repair within scope. Use the MiniMax H3 TimelineDirector path for long video, multi-segment sequences, multi-character reference locking, reference audio/locked audio, or any requested duration beyond one 4-15 second H3 generation. Creative shot ideas, workflow or Skill testing, storyboards, prompts, and requests for results within those text stages do not activate video production.
+description: 当用户说“继续生产”“重渲这一场”“按 skills 把这场生成”“继续完成 EP”“继续做成片”时使用。Produce or revise an actual playable AI video when the user explicitly requests video generation, an actual video test, or a finished film. Interpret the story, preserve locked directing and storyboard decisions, then generate, edit, add authorized sound, review playback, and repair within scope. Use the MiniMax H3 TimelineDirector path for long video, multi-segment sequences, multi-character reference locking, reference audio/locked audio, or any requested duration beyond one 4-15 second H3 generation. Creative shot ideas, workflow or Skill testing, storyboards, prompts, and requests for results within those text stages do not activate video production. Asking which model, engine or parameter to use — without asking for actual generation — is a selection question, not a production request, and does not activate this Skill.
 ---
 
 # Produce AI Video
@@ -9,6 +9,20 @@ description: 当用户说“继续生产”“重渲这一场”“按 skills �
 
 加载本 Skill 即表示这次生成必须走本文件里的门：场景资产检查、场计划检查、时间线参数检查、渲染后自动多模态审核。批量或整集生产前先跑 `scripts/episode_data_audit.py`（负向提示词、4 步工作流、组装床音、角色音色映射、结构风险），`block` 项必须先修，提示词修改逐项人工复核，不允许脚本批量改正文。项目本地脚本如果绕过这些门，它就不是本 Skill 的执行；它的输出不能写成“已审”或“按 skills 完成”。
 
+
+## Critical：以下规则在任何项目规模下都不豁免
+
+短片、广告、挑战赛、单镜测试与整集生产走同一批硬规则。**项目越小越容易跳过检查，而跳过的正是这几条**——它们全部来自真实返工，不是理论约束。下方 `Enforce hard rules` 与各参考文件有完整版本，这里重复一次是有意的：
+
+1. **静帧不是镜头。** 叙事段落里全屏静帧不能当一个镜头用，加推拉/平移/漂移也不算；静帧只能承载信息（证件、屏幕、标签插入，或图形卡）。用 `zoompan` 假运镜把一张图当剧情镜头，是“提示词很好但成片不能看”的头号来源。
+2. **提示词说了张嘴就必须有锁定音频。** `speaks / lips moving` 却没有 locked 或原生参考音频，是 `speech_route_check.py` 的 block；画外音、背影、闭嘴听者才允许无声生成 + 后期配音。
+3. **不交付占位合成声。** 正弦 beep、单频正弦、粉噪底、振荡器和弦是占位符，机械检查抓不到，人耳一听就露馅。判据与处置见 [audio-dubbing-post.md](references/audio-dubbing-post.md#交付音频的最低来源标准)。
+4. **中文字幕必须验字形。** 缺字画方框不报错；烧录前做字形覆盖试渲染、烧录后抽帧逐字比对。见 [ffmpeg-assembly-toolkit.md](references/ffmpeg-assembly-toolkit.md#61-中文字体缺字是交付事故不是观感问题)。
+5. **声音要跟画面对上动机。** 事件声（门铃、撞击、来电）必须落在它所对应的动作上，不能在动作之后才补；听感上“画面在演、声音在配”就是时间不对。
+6. **连续空间不能换房间。** 同一场景跨镜头的布局、光源位置、门与窗的状态必须一致；拿上一镜当参考图仍可能被模型重建房间，必须逐镜比对。
+7. **不因文件存在、时长对上、提示词完整就宣布成功。** 交付状态只有 `合格成片` / `候选成片` / `未完成/待验证`，完整回放是前提。
+
+**引擎选择也是门**：不同镜头功能（大场面调度、人物近景微表演、风格化、带字特写）对模型能力的要求不同，不要假设一个模型全程最优，也不要因为省事全程用同一个。逐镜记录选定引擎与选择理由；某条路线在本机未实测过时按未验证处理，不凭描述承诺能力。选型规则与回退顺序属于模型选型环节的交付物，由该环节给出后再进生产。
 
 ## 提示词逐项创作硬规则
 

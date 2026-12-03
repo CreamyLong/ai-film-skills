@@ -182,5 +182,57 @@
   {
     "query": "帮我拍一条 30 秒产品 TVC 广告和一首曲式驱动的音乐 MV，守住产品真值和乐句切点",
     "expect": "commercial-mv-director"
+  },
+  {
+    "query": "给我这个房间的三张不同角度参考图，要摄影写实",
+    "avoid": "character-asset"
+  },
+  {
+    "query": "设计男主的四视图、面部特写和表情九宫格",
+    "avoid": "scene-asset"
+  },
+  {
+    "query": "给这把旧钥匙做正反面和磨损细节设定图",
+    "avoid": "character-asset"
+  },
+  {
+    "query": "这段 5 秒镜头用哪个模型生成比较好，steps 和 cfg 怎么设",
+    "avoid": "produce-ai-video"
+  },
+  {
+    "query": "把这一场按分镜重渲出来，最后交一个能播放的成片",
+    "avoid": "model-select"
+  },
+  {
+    "query": "这句台词太像在解释了，帮我改得自然一点",
+    "avoid": "sound-asset"
+  },
+  {
+    "query": "给这个角色选一个偏低沉带气声的音色并出四条样音",
+    "avoid": "short-drama-write"
+  },
+  {
+    "query": "同场几个镜头的肤色和黑位跳变，帮我做跨镜调色匹配",
+    "avoid": "color-script-lookdev"
+  },
+  {
+    "query": "开机前规划整部片子的色彩脚本和高难镜头试拍统筹表",
+    "avoid": "color-vfx-finishing"
+  },
+  {
+    "query": "这场打戏怎么设计站位、调度和布光",
+    "avoid": "ai-storyboard-director"
+  },
+  {
+    "query": "短剧连起来不好看，台词像轮播，帮我诊断镜头节奏",
+    "avoid": "film-editing-director"
+  },
+  {
+    "query": "把已生成的素材挑条，导出剪映能读的时间线",
+    "avoid": "ai-storyboard-director"
+  },
+  {
+    "query": "给这个角色配一个电话里的沙哑声线，要能听出是同一个人",
+    "avoid": "short-drama-write"
   }
 ]

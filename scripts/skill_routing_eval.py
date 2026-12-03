@@ -33,15 +33,23 @@ def frontmatter(path: Path) -> tuple[str, str]:
         raise ValueError(f"{path}: no frontmatter")
     block = match.group(1)
     name = re.search(r"^name:\s*(.+)$", block, re.M).group(1).strip()
-    desc = re.search(r"^description:\s*(.*)$", block, re.M).group(1).strip()
-    if desc in {">", "|"}:
-        start = block.index(desc) + len(desc)
-        folded = []
-        for line in block[start:].splitlines():
-            if line.startswith(("metadata:", "version:", "status:")) and not line.startswith(" "):
+    # description may be a plain multi-line scalar ("...;>" plus indented
+    # continuation lines) or a folded block (">" on its own line). Join every
+    # indented continuation so the measured text matches what the host reads.
+    lines = block.splitlines()
+    parts: list[str] = []
+    for index, line in enumerate(lines):
+        if not line.startswith("description:"):
+            continue
+        parts.append(line.split(":", 1)[1].strip())
+        for cont in lines[index + 1:]:
+            if cont[:1] not in (" ", "\t"):
                 break
-            folded.append(line.strip())
-        desc = " ".join(part for part in folded if part)
+            parts.append(cont.strip())
+        break
+    desc = " ".join(part for part in parts if part and part not in {">", "|"})
+    if not desc:
+        raise ValueError(f"{path}: no description")
     return name, desc
 
 
@@ -121,32 +129,49 @@ def main(argv=None) -> int:
 
     results = []
     for case in cases:
-        query, expect = case["query"], case["expect"]
+        query = case["query"]
+        expect = case.get("expect")
+        avoid = case.get("avoid")
+        if (expect is None) == (avoid is None):
+            raise SystemExit(
+                f"case needs exactly one of 'expect' or 'avoid': {query!r}")
         if args.offline:
             ranked = lexical_rank(query, skills)
-            results.append({"query": query, "expect": expect, "mode": "offline",
+            results.append({"query": query, "expect": expect, "avoid": avoid,
+                            "mode": "offline",
                             "predicted": ranked[0][0], "top3": [n for n, _ in ranked[:3]]})
         if args.model:
             predicted = model_rank(query, skills, args.timeout)
-            results.append({"query": query, "expect": expect, "mode": "model",
-                            "predicted": predicted, "top3": [predicted]})
+            results.append({"query": query, "expect": expect, "avoid": avoid,
+                            "mode": "model", "predicted": predicted, "top3": [predicted]})
 
     by_mode = defaultdict(list)
     for item in results:
         by_mode[item["mode"]].append(item)
     summary = {}
     for mode, items in by_mode.items():
-        correct = sum(1 for item in items if item["predicted"] == item["expect"])
-        recall = Counter(item["expect"] for item in items if item["predicted"] == item["expect"])
-        totals = Counter(item["expect"] for item in items)
-        confusion = Counter((item["expect"], item["predicted"]) for item in items
+        positives = [i for i in items if i["expect"] is not None]
+        negatives = [i for i in items if i["avoid"] is not None]
+        correct = sum(1 for item in positives if item["predicted"] == item["expect"])
+        recall = Counter(item["expect"] for item in positives
+                         if item["predicted"] == item["expect"])
+        totals = Counter(item["expect"] for item in positives)
+        confusion = Counter((item["expect"], item["predicted"]) for item in positives
                             if item["predicted"] != item["expect"])
         summary[mode] = {
             "cases": len(items),
-            "top1": round(correct / len(items), 3),
+            "positive_cases": len(positives),
+            "top1": round(correct / len(positives), 3) if positives else None,
             "per_skill_recall": {name: f"{recall[name]}/{totals[name]}" for name in totals},
             "confusions": [{"expect": a, "predicted": b, "count": n}
                            for (a, b), n in confusion.most_common(15)],
+            "negative_cases": len(negatives),
+            "negative_pass": sum(1 for item in negatives
+                                 if item["predicted"] != item["avoid"]),
+            "negative_failures": [{"query": item["query"], "avoid": item["avoid"],
+                                   "predicted": item["predicted"]}
+                                  for item in negatives
+                                  if item["predicted"] == item["avoid"]],
         }
     report = {"summary": summary, "results": results}
     print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
