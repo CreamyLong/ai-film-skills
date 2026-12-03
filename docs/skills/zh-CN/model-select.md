@@ -91,6 +91,10 @@
 
 - [`SKILL.md`](../../../skills/model-select/SKILL.md)
 
+**引用资料**
+
+- [`references/local-deployment-snapshot.md`](../../../skills/model-select/references/local-deployment-snapshot.md)
+
 **新构建 ZIP 的分发许可文件**
 
 新构建会将下列文件附在 ZIP 内的 Skill 目录，不修改运行源码；既有历史 Release 附件不变。

@@ -1,5 +1,13 @@
 # Release notes
 
+## Source update — 2026-12-03 / model-select deployment snapshot
+
+- Add `skills/model-select/references/local-deployment-snapshot.md`: a sanitized single-machine deployment snapshot (2026-11) recording the concrete model filenames, node/parameter choices and measured timings behind the generic routing rules — Qwen-Image 2.1 / Edit 2511 with Lightning 4-step LoRAs, H3 fl2va/ref2va turbo steps, fasth3-omni (~1.9x vs ref2va at equal quality, adds unsolicited set dressing), the experimental Sol-H3-Spark horizontal-only pipeline (82.9s per 5s clip), Qwen3-TTS voice routes, canvas/frame alignment (`5 + 17n`), 4-vs-8-step risk split, `ref_image_size` match/max behavior, cloud fail-over table and machine-ops pitfalls. Absolute machine paths, project cast mappings and cross-package references are stripped; the snapshot is explicitly one machine's record and must be re-measured on other hosts.
+- Link the snapshot from the `model-select` "local and cloud" section as an on-demand example.
+- Regenerate bilingual guides; this also covers two `produce-ai-video` scripts (`episode_data_audit.py`, `voice_reference_check.py`) whose guide links had drifted.
+- Package counts are unchanged: 32 regular and 3 experimental packages, 35 modules, 70 bilingual guides.
+- Evidence: repository validators, guide regeneration, independence and Pages checks pass; the full suite passes (498 tests, 3 skipped) with the shell-injected `LD_LIBRARY_PATH` cleared — the same stale-libstdc++ pitfall the new snapshot documents. No new media was generated and no new user acceptance was claimed.
+
 ## Source update — 2026-11-23 / Full directorial pipeline completion
 
 - Add five core production-stage packages with deterministic Python scripts: `animatic-previs` (2D audible storyreel & pacing audit via `build_animatic.py`), `film-editing-director` (montage craft, take selection & CMX 3600 EDL/OTIO/FCPXML export via `export_nle_timeline.py`), `sound-scoring-director` (spotting sheet, strategic silence, subjective sound & 200Hz–4kHz vocal-carve audit via `spotting_sheet_check.py`), `color-vfx-finishing` (cross-shot color continuity audit via `color_continuity_audit.py`, screen/text plate compositing, shot rescue & title/subtitle aesthetics), and `color-script-lookdev` (full-film color script & risk-first Hero Shot stripboard via `color_script_check.py`).

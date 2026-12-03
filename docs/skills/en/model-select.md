@@ -91,6 +91,10 @@ A reproducible selection: route, model identifiers, parameters, forbidden cases 
 
 - [`SKILL.md`](../../../skills/model-select/SKILL.md)
 
+**References**
+
+- [`references/local-deployment-snapshot.md`](../../../skills/model-select/references/local-deployment-snapshot.md)
+
 **Distribution notices in new ZIP builds**
 
 New builds attach these files inside the Skill folder without editing its runtime source. Historical release archives are unchanged.

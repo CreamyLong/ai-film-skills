@@ -159,6 +159,7 @@
 - [`scripts/decision_client.py`](../../../skills/produce-ai-video/scripts/decision_client.py)
 - [`scripts/defect_triage.py`](../../../skills/produce-ai-video/scripts/defect_triage.py)
 - [`scripts/dialogue_content_check.py`](../../../skills/produce-ai-video/scripts/dialogue_content_check.py)
+- [`scripts/episode_data_audit.py`](../../../skills/produce-ai-video/scripts/episode_data_audit.py)
 - [`scripts/ffmpeg_conform_check.py`](../../../skills/produce-ai-video/scripts/ffmpeg_conform_check.py)
 - [`scripts/generation_asset_gc.py`](../../../skills/produce-ai-video/scripts/generation_asset_gc.py)
 - [`scripts/h3_base_check.py`](../../../skills/produce-ai-video/scripts/h3_base_check.py)
@@ -177,6 +178,7 @@
 - [`scripts/submission_gateway.py`](../../../skills/produce-ai-video/scripts/submission_gateway.py)
 - [`scripts/timeline_plan_check.py`](../../../skills/produce-ai-video/scripts/timeline_plan_check.py)
 - [`scripts/timeline_reference_check.py`](../../../skills/produce-ai-video/scripts/timeline_reference_check.py)
+- [`scripts/voice_reference_check.py`](../../../skills/produce-ai-video/scripts/voice_reference_check.py)
 
 **新构建 ZIP 的分发许可文件**
 
