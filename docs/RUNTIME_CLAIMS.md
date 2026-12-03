@@ -36,7 +36,7 @@
 | 去掉 `<d>` 改无引号写法会导致台词含糊 | `prompt-compilation-preflight.md` | measured | EP008 shot05 对照：旧写法转写为「几许钱…」，官方标签一次说对 | 是（必须用官方标签） |
 | `locked` 会原样保留 TTS 错词 | `h3-timeline-director.md` | measured | EP008 locked_shot11 波形相关 0.9991，内容仍错 | 是 |
 
-| Sol-H3-Spark 在 GB10 上可跑 ref2va，152s 出 warmup 片、82.9s 出 5s 正式片 | `../../.agents/skills/model-routing/SKILL.md` | measured | 2026-11-23 本机：Qwen 9.0s + H3 草稿 30.3s + LTX 精修 42.5s；输出 1344×768/121 帧/24fps；auto_review pass 0 issue | 是（仅横屏 5s） |
+| Sol-H3-Spark 在 GB10 上可跑 ref2va，152s 出 warmup 片、82.9s 出 5s 正式片 | `../skills/model-select/SKILL.md` | measured | 2026-11-23 本机：Qwen 9.0s + H3 草稿 30.3s + LTX 精修 42.5s；输出 1344×768/121 帧/24fps；auto_review pass 0 issue | 是（仅横屏 5s） |
 | Sol-H3 输出尺寸写死：草稿 672×384、成片 1344×768、121 帧 | 同上 | measured | configs/default.json；infer.py 无 width/height 参数；竖屏需改适配层 | 是（竖屏项目不适用） |
 
 ## 音频与剪辑
